@@ -16,7 +16,7 @@ orig.presets.Otro={contexts:{comp:[]},dock:[]};
 fs.mkdirSync(path.join(tmp,"OrbitIt"));
 fs.writeFileSync(O.configPath,JSON.stringify(orig));
 let c=O.readConfig();
-assert.deepStrictEqual(c.migrations,["contexts-2","align-folder","keys-reverse-copy","dock-essentials","workflow-1","workflow-2","workflow-3","workflow-4","workflow-5","workflow-6","prop-controller","multi-groups","crowded-rings"]);
+assert.deepStrictEqual(c.migrations,["contexts-2","align-folder","keys-reverse-copy","dock-essentials","workflow-1","workflow-2","workflow-3","workflow-4","workflow-5","workflow-6","prop-controller","multi-groups","crowded-rings","layer-more-groups"]);
 assert.strictEqual(c.presets.Default.contexts["viewer.layer"][0].view,"align","viewer.layer nuevo: con la carpeta Alinear");
 {const flat=(l)=>l.flatMap(x=>x.items?flat(x.items):[x]);const k=flat(c.presets.Default.contexts.keys).map(x=>x.action);assert.strictEqual(k[k.indexOf("reverseKeys")+1],"reverseKeysCopy","añade duplicar invertido tras invertir");}
 assert.strictEqual(c.presets.Default.contexts.comp[0].id,"mine","conserva lo del usuario");
@@ -98,7 +98,7 @@ fs.unlinkSync(O.configPath); c=O.readConfig(); assert.ok(c.presets.Default.conte
   const k=acts(r.keys),at=k.indexOf("reverseKeysCopy");
   if(at>=0)assert.deepStrictEqual(k.slice(at+1,at+3),["copyEase","pasteEase"],"copiar/pegar easing tras duplicar invertido");
   else{assert.ok(k.includes("copyEase")&&k.includes("pasteEase"));}
-  const more=r.layer.find(x=>x.id==="l-more").items.map(x=>x.action);
+  const more=flat(r.layer.find(x=>x.id==="l-more").items).map(x=>x.action);
   for(const a of ["moveToPlayhead","extendToComp","freezeFrame","addMarker","matteToAbove","trimToKeys","selectSameLabel"])assert.ok(more.includes(a),"Capa › Más: "+a);
   assert.ok(!r["project.items"],"no crea Elementos del proyecto si no existe");
   // second read: nothing doubles
@@ -129,7 +129,7 @@ fs.unlinkSync(O.configPath); c=O.readConfig(); assert.ok(c.presets.Default.conte
     assert.ok(r.comp.length<=8,"rueda de comp sin saturar: "+r.comp.length);}
   {const more=r.layer.find(x=>x.id==="l-more").items, org=more.find(x=>x.id==="lm-org");
     assert.ok(org&&org.type==="folder","Capa › Más: carpeta Organizar");
-    assert.deepStrictEqual(org.items.map(x=>x.action),["selectSameType","toggleGuide","explodeShapes"],"Organizar: mismo tipo, guía, separar");
+    assert.deepStrictEqual(org.items.map(x=>x.action),["toggleGuide","selectSameType","explodeShapes"],"Organizar: guía (workflow-3 ya la encuentra dentro de la carpeta de fábrica), mismo tipo, separar");
     for(const a of ["toggleGuide","selectSameType","explodeShapes"])assert.ok(!more.some(x=>x.action===a),"no quedan sueltos: "+a);}
   const again=O.readConfig().presets.Default.contexts;
   assert.strictEqual(acts(again.prop).filter(a=>a==="bakeExpression").length,r.prop?1:0,"no duplica");
@@ -191,5 +191,19 @@ fs.unlinkSync(O.configPath); c=O.readConfig(); assert.ok(c.presets.Default.conte
   assert.deepStrictEqual(c.keys.map(x=>x.id),["k-easy","k-interp","k-reverse","k-copyease"],"un solo elemento no hace carpeta");
   assert.deepStrictEqual(c.keys[1].items.map(x=>x.id),["k-in","mine","k-linear"]);
   assert.deepStrictEqual(c["viewer.layer"].map(x=>x.id),["vl-align","vl-dup"]);
+}
+// layer-more-groups: Capa › Más folds Timing and Switches; your own copies go in, the rest keep their place
+{
+  const cfg=O.readConfig(),ctx=cfg.presets.Default.contexts;
+  const A=(id,action)=>({id,type:"action",action});
+  const more=ctx.layer.find(x=>x.id==="l-more");
+  more.items=[A("lm-3d","toggle3D"),A("lm-seq","sequenceLayers"),A("mine","trimIn"),A("lm-reset","resetTransform"),A("lm-solo","toggleSolo"),A("lm-freeze","freezeFrame"),A("lm-label","selectSameLabel")];
+  cfg.presets.Default.migrations=cfg.presets.Default.migrations.filter(m=>m!=="layer-more-groups");O.writeConfig(cfg);
+  const m=O.readConfig().presets.Default.contexts.layer.find(x=>x.id==="l-more");
+  assert.deepStrictEqual(m.items.map(x=>x.id),["lm-switch","lm-time","lm-reset","lm-label"]);
+  assert.deepStrictEqual(m.items[1].items.map(x=>x.id),["lm-seq","mine","lm-freeze"],"tus copias, sin las quitadas");
+  assert.deepStrictEqual(m.items[0].items.map(x=>x.id),["lm-3d","lm-solo"]);
+  const fresh=O.defaultConfig().presets.Default.contexts.layer.find(x=>x.id==="l-more");
+  assert.ok(fresh.items.length<=8,"Más de fábrica: "+fresh.items.length);
 }
 console.log("migración OK");

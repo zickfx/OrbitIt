@@ -2,12 +2,12 @@
 <ExtensionManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   Version="7.0"
   ExtensionBundleId="com.orbitit"
-  ExtensionBundleVersion="0.15.1"
+  ExtensionBundleVersion="0.15.2"
   ExtensionBundleName="OrbitIt">
 
   <ExtensionList>
-    <Extension Id="com.orbitit.panel" Version="0.15.1"/>
-    <Extension Id="com.orbitit.bridge" Version="0.15.1"/>
+    <Extension Id="com.orbitit.panel" Version="0.15.2"/>
+    <Extension Id="com.orbitit.bridge" Version="0.15.2"/>
   </ExtensionList>
 
   <ExecutionEnvironment>

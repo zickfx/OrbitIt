@@ -658,54 +658,138 @@
             "type": "folder",
             "items": [
               {
-                "id": "lm-3d",
+                "id": "lm-time",
                 "label": {
-                  "en": "Toggle 3D",
-                  "es": "3D"
+                  "en": "Timing",
+                  "es": "Tiempo"
                 },
-                "icon": "box",
-                "type": "action",
-                "action": "toggle3D"
+                "icon": "timer",
+                "type": "folder",
+                "color": "#3DD6A0",
+                "items": [
+                  {
+                    "id": "lm-seq",
+                    "label": {
+                      "en": "Sequence",
+                      "es": "Secuenciar"
+                    },
+                    "icon": "list-ordered",
+                    "type": "action",
+                    "action": "sequenceLayers"
+                  },
+                  {
+                    "id": "lm-trimin",
+                    "label": {
+                      "en": "Trim In",
+                      "es": "Recortar entrada"
+                    },
+                    "icon": "skip-back",
+                    "type": "action",
+                    "action": "trimIn"
+                  },
+                  {
+                    "id": "lm-trimout",
+                    "label": {
+                      "en": "Trim Out",
+                      "es": "Recortar salida"
+                    },
+                    "icon": "skip-forward",
+                    "type": "action",
+                    "action": "trimOut"
+                  },
+                  {
+                    "id": "lm-tohead",
+                    "label": {
+                      "en": "To Playhead",
+                      "es": "Al cabezal"
+                    },
+                    "icon": "arrow-right",
+                    "type": "action",
+                    "action": "moveToPlayhead"
+                  },
+                  {
+                    "id": "lm-extend",
+                    "label": {
+                      "en": "Extend to End",
+                      "es": "Alargar al final"
+                    },
+                    "icon": "expand",
+                    "type": "action",
+                    "action": "extendToComp"
+                  },
+                  {
+                    "id": "lm-freeze",
+                    "label": {
+                      "en": "Freeze Frame",
+                      "es": "Congelar"
+                    },
+                    "icon": "snowflake",
+                    "type": "action",
+                    "action": "freezeFrame"
+                  },
+                  {
+                    "id": "lm-trimkeys",
+                    "label": {
+                      "en": "Trim to Keys",
+                      "es": "Recortar a keys"
+                    },
+                    "icon": "diamond",
+                    "type": "action",
+                    "action": "trimToKeys"
+                  }
+                ]
               },
               {
-                "id": "lm-mb",
+                "id": "lm-switch",
                 "label": {
-                  "en": "Motion Blur",
-                  "es": "Desenfoque mov."
+                  "en": "Switches",
+                  "es": "Interruptores"
                 },
-                "icon": "wind",
-                "type": "action",
-                "action": "toggleMotionBlur"
-              },
-              {
-                "id": "lm-seq",
-                "label": {
-                  "en": "Sequence",
-                  "es": "Secuenciar"
-                },
-                "icon": "list-ordered",
-                "type": "action",
-                "action": "sequenceLayers"
-              },
-              {
-                "id": "lm-trimin",
-                "label": {
-                  "en": "Trim In",
-                  "es": "Recortar entrada"
-                },
-                "icon": "skip-back",
-                "type": "action",
-                "action": "trimIn"
-              },
-              {
-                "id": "lm-trimout",
-                "label": {
-                  "en": "Trim Out",
-                  "es": "Recortar salida"
-                },
-                "icon": "skip-forward",
-                "type": "action",
-                "action": "trimOut"
+                "icon": "eye",
+                "type": "folder",
+                "color": "#5AB0FF",
+                "items": [
+                  {
+                    "id": "lm-3d",
+                    "label": {
+                      "en": "Toggle 3D",
+                      "es": "3D"
+                    },
+                    "icon": "box",
+                    "type": "action",
+                    "action": "toggle3D"
+                  },
+                  {
+                    "id": "lm-mb",
+                    "label": {
+                      "en": "Motion Blur",
+                      "es": "Desenfoque mov."
+                    },
+                    "icon": "wind",
+                    "type": "action",
+                    "action": "toggleMotionBlur"
+                  },
+                  {
+                    "id": "lm-solo",
+                    "label": {
+                      "en": "Solo",
+                      "es": "Solo"
+                    },
+                    "icon": "eye",
+                    "type": "action",
+                    "action": "toggleSolo"
+                  },
+                  {
+                    "id": "lm-lock",
+                    "label": {
+                      "en": "Lock",
+                      "es": "Bloquear"
+                    },
+                    "icon": "lock",
+                    "type": "action",
+                    "action": "toggleLock"
+                  }
+                ]
               },
               {
                 "id": "lm-reset",
@@ -716,56 +800,6 @@
                 "icon": "rotate-ccw",
                 "type": "action",
                 "action": "resetTransform"
-              },
-              {
-                "id": "lm-solo",
-                "label": {
-                  "en": "Solo",
-                  "es": "Solo"
-                },
-                "icon": "eye",
-                "type": "action",
-                "action": "toggleSolo"
-              },
-              {
-                "id": "lm-lock",
-                "label": {
-                  "en": "Lock",
-                  "es": "Bloquear"
-                },
-                "icon": "lock",
-                "type": "action",
-                "action": "toggleLock"
-              },
-              {
-                "id": "lm-tohead",
-                "label": {
-                  "en": "To Playhead",
-                  "es": "Al cabezal"
-                },
-                "icon": "arrow-right",
-                "type": "action",
-                "action": "moveToPlayhead"
-              },
-              {
-                "id": "lm-extend",
-                "label": {
-                  "en": "Extend to End",
-                  "es": "Alargar al final"
-                },
-                "icon": "expand",
-                "type": "action",
-                "action": "extendToComp"
-              },
-              {
-                "id": "lm-freeze",
-                "label": {
-                  "en": "Freeze Frame",
-                  "es": "Congelar"
-                },
-                "icon": "snowflake",
-                "type": "action",
-                "action": "freezeFrame"
               },
               {
                 "id": "lm-marker",
@@ -786,16 +820,6 @@
                 "icon": "blend",
                 "type": "action",
                 "action": "matteToAbove"
-              },
-              {
-                "id": "lm-trimkeys",
-                "label": {
-                  "en": "Trim to Keys",
-                  "es": "Recortar a keys"
-                },
-                "icon": "diamond",
-                "type": "action",
-                "action": "trimToKeys"
               },
               {
                 "id": "lm-label",

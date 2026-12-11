@@ -11,7 +11,7 @@
     <RootNamespace>OrbitIt</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>orbitit.ico</ApplicationIcon>
-    <Version>0.15.1</Version>
+    <Version>0.15.2</Version>
     <Product>OrbitIt</Product>
     <Description>Radial menu for After Effects</Description>
     <Copyright>Free software</Copyright>

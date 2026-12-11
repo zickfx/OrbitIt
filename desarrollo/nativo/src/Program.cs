@@ -9,7 +9,7 @@ namespace OrbitIt
 {
     static class Program
     {
-        public const string Version = "0.15.1";
+        public const string Version = "0.15.2";
 
         /// The extension folder this OrbitIt belongs to. A hot fix that replaces the exe runs it from
         /// %APPDATA%\OrbitIt\patches\(version)\(n)\bin, which is deleted when the next fix arrives: the

@@ -2,7 +2,7 @@
 
 <img src="docs/portada.png" alt="OrbitIt: mantén Tab, elige, suelta. Una rueda con tus acciones de After Effects, justo donde está el cursor." width="100%">
 
-**[Descargar OrbitIt gratis para Windows](https://github.com/zickfx/orbitit-updates/releases/latest/download/OrbitIt-Setup.exe)** &nbsp;·&nbsp; [Historial de versiones](https://github.com/zickfx/orbitit-updates/releases) &nbsp;·&nbsp; [English](#english)
+**[Descargar OrbitIt gratis para Windows](https://github.com/zickfx/orbitit-updates/releases/latest/download/OrbitIt-Setup.exe)** &nbsp;·&nbsp; [Ver el vídeo](https://youtu.be/XogK1Jpbg20) &nbsp;·&nbsp; [Página de OrbitIt](https://zickhub.com/es/tools/orbitit/) &nbsp;·&nbsp; [Historial de versiones](https://github.com/zickfx/orbitit-updates/releases) &nbsp;·&nbsp; [English](#english)
 
 </div>
 
@@ -66,6 +66,8 @@ OrbitIt es un proyecto independiente de [ZickFX](https://zickfx.com). No está a
 # OrbitIt (English)
 
 **A wheel with your After Effects actions, right where your cursor is.** Hold Tab, move toward an action and release.
+
+[Watch the video](https://youtu.be/XogK1Jpbg20) · [OrbitIt page](https://zickhub.com/en/tools/orbitit/)
 
 ## Download
 

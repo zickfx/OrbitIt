@@ -341,7 +341,7 @@
       const defMore = (def.layer || []).find((x) => x && x.id === "l-more");
       if (more && defMore)
         for (const id of ["lm-tohead", "lm-extend", "lm-freeze", "lm-marker"]) {
-          const it = defMore.items.find((x) => x.id === id);
+          const it = findDeep(defMore.items, id);
           if (it && !hasAction(more.items, it.action)) more.items.push(copy(it));
         }
       for (const [key, id] of [["comp", "c-marker"], ["layers.multi", "mm-tohead"]]) {
@@ -366,7 +366,7 @@
       const defMore = (def.layer || []).find((x) => x && x.id === "l-more");
       if (more && defMore)
         for (const id of ["lm-matte", "lm-trimkeys", "lm-label"]) {
-          const it = defMore.items.find((x) => x.id === id);
+          const it = findDeep(defMore.items, id);
           if (it && !hasAction(more.items, it.action)) more.items.push(copy(it));
         }
       const items = ctx["project.items"], dd = (def["project.items"] || []).find((x) => x && x.id === "pi-deepdup");
@@ -390,7 +390,7 @@
       add("layers.multi", "mm-rename");
       add("comp", "c-fitlayers", "c-trim");
       const more = Array.isArray(ctx.layer) && ctx.layer.find((x) => x && x.id === "l-more" && Array.isArray(x.items));
-      const defMore = defItem("layer", "l-more"), guide = defMore && defMore.items.find((x) => x.id === "lm-guide");
+      const defMore = defItem("layer", "l-more"), guide = defMore && findDeep(defMore.items, "lm-guide");
       if (more && guide && !hasAction(more.items, guide.action)) more.items.push(copy(guide));
     }],
     // 0.11.0, round 3: keyframes to the playhead, cascade keyframes, select same type, explode shape groups.
@@ -407,8 +407,8 @@
       const more = Array.isArray(ctx.layer) && ctx.layer.find((x) => x && x.id === "l-more" && Array.isArray(x.items));
       const defMore = defItem("layer", "l-more");
       if (more && defMore) {
-        place(more.items, defMore.items.find((x) => x.id === "lm-type"), "lm-label");
-        place(more.items, defMore.items.find((x) => x.id === "lm-explode"));
+        place(more.items, findDeep(defMore.items, "lm-type"), "lm-label");
+        place(more.items, findDeep(defMore.items, "lm-explode"));
       }
     }],
     // Capa › Más got crowded (18 buttons): guide layer, same type and explode groups move into an "Organizar" folder.
@@ -419,7 +419,7 @@
       if (!more || !org || more.items.some((x) => x && x.id === "lm-org")) return;
       const acts = org.items.map((x) => x.action);
       const isOrg = (x) => x && x.type === "action" && acts.indexOf(x.action) >= 0;
-      const moved = more.items.filter(isOrg);              // keep the user's own copies; if none (fresh update), use the defaults
+      const moved = more.items.filter(isOrg);             // keep the user's own copies; if none (fresh update), use the defaults
       more.items = more.items.filter((x) => !isOrg(x));
       const folder = JSON.parse(JSON.stringify(org));
       if (moved.length) folder.items = moved;
@@ -515,6 +515,28 @@
       const vl = ctx["viewer.layer"];
       if (Array.isArray(vl) && vl.some((x) => x && x.type === "folder" && x.view === "align"))
         ctx["viewer.layer"] = vl.filter((x) => !(x && (x.id === "vl-ch" || x.id === "vl-cv")));
+    }],
+    // 0.15.2: Capa › Más had 16 buttons. Timing (sequence, trims, to playhead, extend, freeze, trim to keys)
+    // and switches (3D, motion blur, solo, lock) go into two folders. The user's own copies go in, removed
+    // ones stay removed, no folder for fewer than 2; their other buttons keep their place.
+    ["layer-more-groups", (ctx, def) => {
+      const same = (a, b) => a && b && (a.id === b.id || (a.type === "action" && a.action === b.action &&
+        JSON.stringify(a.args || {}) === JSON.stringify(b.args || {})));
+      const more = Array.isArray(ctx.layer) && ctx.layer.find((x) => x && x.id === "l-more" && Array.isArray(x.items));
+      const defMore = (def.layer || []).find((x) => x && x.id === "l-more");
+      if (!more || !defMore) return;
+      for (const folderId of ["lm-time", "lm-switch"]) {
+        const fd = defMore.items.find((x) => x && x.id === folderId);
+        if (!fd || more.items.some((x) => x && x.id === folderId)) continue;
+        const found = [];
+        for (const d of fd.items) { const x = more.items.find((y) => y && y.type !== "folder" && same(y, d)); if (x && found.indexOf(x) < 0) found.push(x); }
+        if (found.length < 2) continue;
+        const at = Math.min.apply(null, found.map((x) => more.items.indexOf(x)));
+        const folder = JSON.parse(JSON.stringify(fd));
+        folder.items = found;
+        for (const x of found) more.items.splice(more.items.indexOf(x), 1);
+        more.items.splice(Math.min(at, more.items.length), 0, folder);
+      }
     }],
   ];
   /** One-time additions to an existing config. Each step runs once per preset (preset.migrations remembers it),
@@ -1191,7 +1213,7 @@
     .map((f) => ({ path: f.path, name: f.name, folder: f.folder }));
 
   global.Orbit = {
-    version: "0.15.1",
+    version: "0.15.2",
     nodeRequire, fs, path, os, extensionPath, evalScript, evalJson, host,
     resolve, dataDir, configPath, readConfig, writeConfig, retryBusy, bridgeTarget, backupDir, listBackups, backupConfig, restoreBackup, defaultConfig, readJsonFile, migrate, editkit,
     loadCommands, resolveCommand, aeMenus, guessIcon, scanPresets, scanFiles,

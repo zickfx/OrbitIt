@@ -17,7 +17,7 @@ const cfg=JSON.parse(fs.readFileSync(src+"/shared/default-config.json","utf8"));
 cfg.migrations=["contexts-2"];
 fs.mkdirSync(path.join(tmp,"OrbitIt"));fs.writeFileSync(O.configPath,JSON.stringify(cfg));
 let c=O.readConfig();
-assert.deepStrictEqual(c.migrations,["contexts-2","align-folder","keys-reverse-copy","editkit-favorites","editkit-captions","editkit-contexts","editkit-contexts-2","dock-essentials","workflow-1","workflow-2","workflow-3","workflow-4","workflow-5","workflow-6","prop-controller","multi-groups","crowded-rings"]);
+assert.deepStrictEqual(c.migrations,["contexts-2","align-folder","keys-reverse-copy","editkit-favorites","editkit-captions","editkit-contexts","editkit-contexts-2","dock-essentials","workflow-1","workflow-2","workflow-3","workflow-4","workflow-5","workflow-6","prop-controller","multi-groups","crowded-rings","layer-more-groups"]);
 const flatK=(l)=>l.flatMap(x=>x.items?flatK(x.items):[x]);const keys=flatK(c.presets.Default.contexts.keys).filter(x=>x.action==="reverseKeysCopy");
 assert.strictEqual(keys.length,1,"no duplica");
 const fav=c.presets.Default.contexts.favorites.filter(x=>x.id==="fav-editkit");
