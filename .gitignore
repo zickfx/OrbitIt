@@ -1,0 +1,20 @@
+# compilación
+desarrollo/nativo/src/bin/
+desarrollo/nativo/src/obj/
+*.exe
+*.exe.old*
+*.pdb
+# pruebas
+desarrollo/pruebas/render-*/
+desarrollo/pruebas/.ultimo-ok
+desarrollo/pruebas/node/node_modules/
+# respaldos locales (contienen datos personales y binarios)
+respaldos/
+# wrangler
+.wrangler/
+dist-patch/
+
+# rutas locales de firma (ver tools/signing.example.json)
+tools/signing.json
+# bitácora interna de desarrollo (solo local)
+/LEEME.md

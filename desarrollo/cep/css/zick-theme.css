@@ -1,0 +1,28 @@
+/* Tema Zick — colores y tipografías de zickfx.com, para reutilizar en otros plugins.
+   Se carga antes de la hoja de estilos del panel; basta con este archivo y la carpeta fonts/.
+
+   Tipografías del sitio (Adobe Fonts): Titling Gothic FB (títulos), Sofia Pro (texto),
+   Montserrat (botones). Si están activadas en el equipo se usan tal cual; si no, se usan
+   las alternativas libres incluidas (licencia OFL): Archivo ancha, Outfit y Montserrat. */
+@font-face { font-family: "Zick Display"; src: local("Titling Gothic FB Medium"), local("TitlingGothicFB-Medium"), local("Titling Gothic FB"), url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Zick Text"; src: local("Sofia Pro"), local("SofiaPro-Regular"), local("Sofia Pro Regular"), url("fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Zick Button"; src: local("Montserrat Bold"), local("Montserrat-Bold"), url("fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+    /* fondos: negro del sitio y sus tarjetas */
+    --bg: #020202; --surface: #121212; --surface-2: #1c1c1c; --surface-3: #272727;
+    --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.16);
+    /* texto: blanco para títulos, gris claro del sitio para el cuerpo */
+    --text: #ffffff; --muted: #d1d1d1; --faint: #8a8a8a;
+    /* marca: lavanda de la barra de anuncios y crema de la cabecera */
+    --accent: #b9acff; --accent-soft: rgba(185,172,255,.7); --on-accent: #121212;
+    --cream: #fffff4;
+    /* botón principal como en la web: píldora blanca con texto negro */
+    --primary: #ffffff; --on-primary: #000000;
+    --danger: #ff6b6b; --ok: #3dd6a0; --warn: #f5c04a;
+    --font: "Zick Text", "sofia-pro", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Zick Display", "titling-gothic-fb", "Segoe UI", system-ui, sans-serif;
+    --font-button: "Zick Button", "montserrat", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Code", Consolas, monospace;
+    --radius-pill: 300px;
+}

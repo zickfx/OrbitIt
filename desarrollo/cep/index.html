@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrbitIt</title>
+  <!-- every file goes through js/boot.js, which uses a verified hot fix when there is one -->
+  <script src="js/boot.js"></script>
+  <script>OrbitBoot.css(["css/zick-theme.css", "css/editor.css"]);</script>
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M18.39 4.75A11.5 11.5 0 0 1 27.25 13.61M27.25 18.39A11.5 11.5 0 0 1 18.39 27.25M13.61 27.25A11.5 11.5 0 0 1 4.75 18.39M4.75 13.61A11.5 11.5 0 0 1 13.61 4.75" fill="none" stroke="#000" stroke-width="4"/>
+          <circle cx="16" cy="16" r="3.4" fill="#000"/>
+        </svg></span>
+        <span>OrbitIt</span>
+      </div>
+      <!-- support: the heart lives in the bar, not hidden in settings (same as EDITKIT) -->
+      <button class="icon-btn donate-btn" id="donate" data-tip="donateTip"><svg data-icon="heart"></svg></button>
+      <button class="status" id="status" title=""><i></i><span></span></button>
+      <!-- the language, reachable from every page: a code-sized button over a native list (same setting as App > Idioma) -->
+      <label class="lang-pick" id="lang-pick"><span id="lang-code"></span><select id="top-lang"></select></label>
+      <select id="preset" class="preset" data-tip="presetPick"></select>
+    </header>
+
+    <div class="donate-pop" id="donate-pop" hidden>
+      <div class="donate-title" data-i18n="donateTitle"></div>
+      <p class="donate-hint" data-i18n="donateHint"></p>
+      <a class="donate-opt" data-donate="paypal" href="#"><span class="ico"><svg viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M880-720v480q0 33-23.5 56.5T800-160H160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720Zm-720 80h640v-80H160v80Zm0 160v240h640v-240H160Zm0 240v-480 480Z"/></svg></span><span>PayPal</span></a>
+      <a class="donate-opt" data-donate="kofi" href="#"><span class="ico"><svg viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M160-120v-80h640v80H160Zm160-160q-66 0-113-47t-47-113v-400h640q33 0 56.5 23.5T880-760v120q0 33-23.5 56.5T800-560h-80v120q0 66-47 113t-113 47H320Zm0-80h240q33 0 56.5-23.5T640-440v-320H240v320q0 33 23.5 56.5T320-360Zm400-280h80v-120h-80v120ZM320-360h-80 400-320Z"/></svg></span><span>Ko-fi</span></a>
+      <a class="donate-opt" data-donate="bmc" href="#"><span class="ico"><svg data-icon="heart"></svg></span><span>Buy Me a Coffee</span></a>
+      <a class="donate-opt site" data-donate="site" href="#"><span class="ico"><svg data-icon="globe"></svg></span><span data-i18n="donateSite"></span></a>
+    </div>
+
+    <!-- a new version covers the whole panel until it is installed or put off for this session -->
+    <div class="upd-overlay" id="upd-overlay" hidden>
+      <div class="upd-card">
+        <span class="upd-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.39 4.75A11.5 11.5 0 0 1 27.25 13.61M27.25 18.39A11.5 11.5 0 0 1 18.39 27.25M13.61 27.25A11.5 11.5 0 0 1 4.75 18.39M4.75 13.61A11.5 11.5 0 0 1 13.61 4.75" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/></svg></span>
+        <h2 id="updo-title"></h2>
+        <p class="upd-sub" id="updo-sub"></p>
+        <p class="upd-why" id="updo-why" hidden></p>
+        <div class="upd-notes" id="updo-notes"></div>
+        <p class="hint upd-status" id="updo-status" hidden></p>
+        <div class="upd-buttons"><button class="btn ghost" id="updo-later" data-i18n="updLater"></button><button class="btn primary" id="updo-install" data-i18n="updNow"></button></div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <!-- fixed navigation: every setting lives in exactly one of these pages -->
+      <nav class="rail" role="tablist">
+        <button data-tab="menus" class="on" data-tip="navMenus"><svg data-icon="orbit"></svg><span data-i18n="navMenus"></span></button>
+        <button data-tab="style" data-tip="navStyle"><svg data-icon="palette"></svg><span data-i18n="navStyle"></span></button>
+        <button data-tab="usage" data-tip="navUsage"><svg data-icon="keyboard"></svg><span data-i18n="navUsage"></span></button>
+        <button data-tab="search" data-tip="navSearch"><svg data-icon="search"></svg><span data-i18n="navSearch"></span></button>
+        <button data-tab="presets" data-tip="navPresets"><svg data-icon="layers"></svg><span data-i18n="navPresets"></span></button>
+        <span class="grow"></span>
+        <button data-tab="app" data-tip="navApp"><svg data-icon="settings"></svg><span data-i18n="navApp"></span></button>
+      </nav>
+
+      <main>
+        <div class="banner" id="banner" hidden><span class="banner-text"><b id="banner-title"></b><small id="banner-body"></small></span><button class="btn small" id="banner-go" hidden></button><button class="icon-btn banner-x" id="banner-x" data-tip="dismiss"><svg data-icon="x"></svg></button></div>
+        <!-- MENUS ------------------------------------------------------------------------- -->
+        <section id="tab-menus" class="page">
+          <div class="target" id="target" hidden></div>
+          <div class="contexts" id="contexts"></div>
+          <div class="crumbs" id="crumbs"></div>
+          <div class="stage">
+            <svg id="ring" viewBox="-190 -190 380 380" role="img"></svg>
+            <div class="stage-empty" id="stage-empty" hidden>
+              <p data-i18n="emptyRing"></p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="icon-btn" id="move-prev" data-tip="movePrev"><svg data-icon="undo-2"></svg></button>
+            <button class="icon-btn" id="move-next" data-tip="moveNext"><svg data-icon="redo-2"></svg></button>
+            <button class="icon-btn" id="dup" data-tip="duplicate"><svg data-icon="copy"></svg></button>
+            <button class="icon-btn danger" id="del" data-tip="delete"><svg data-icon="trash-2"></svg></button>
+            <span class="grow"></span>
+            <button class="btn primary" id="add" data-tip="add"><svg data-icon="plus"></svg><span data-i18n="add"></span></button>
+          </div>
+          <div class="inspector" id="inspector"></div>
+        </section>
+
+        <!-- STYLE ------------------------------------------------------------------------- -->
+        <section id="tab-style" class="page" hidden>
+          <header class="page-head"><h2 data-i18n="navStyle"></h2><p data-i18n="styleDesc"></p></header>
+          <div class="group">
+            <h3 data-i18n="theme"></h3>
+            <div class="themes" id="themes"></div>
+          </div>
+          <div class="group">
+            <h3 data-i18n="appearance"></h3>
+            <div class="list">
+              <div class="field"><span class="lbl"><b data-i18n="accent"></b><small id="accent-hint" data-i18n="aeAccentHint" hidden></small></span><div class="swatches" id="accent"></div></div>
+              <label class="field range"><span class="lbl"><b data-i18n="scale"></b></span>
+                <input type="range" id="scale" min="0.7" max="1.6" step="0.05"><output id="scale-out"></output></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="labels"></b></span><input type="checkbox" id="labels"><i></i></label>
+            </div>
+          </div>
+          <div class="group">
+            <h3><span data-i18n="themeTuning"></span> · <span id="adv-theme"></span></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="advanced"></b><small data-i18n="advancedHint"></small></span><input type="checkbox" id="advanced"><i></i></label>
+            </div>
+            <div id="adv-body" hidden>
+              <div class="adv-preview" id="adv-preview"></div>
+              <div class="list" id="adv-list"></div>
+              <div class="row adv-foot"><span class="hint" data-i18n="advancedPerTheme"></span><span class="grow"></span>
+                <button class="btn small" id="adv-reset"><svg data-icon="rotate-ccw"></svg><span data-i18n="resetTheme"></span></button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- USAGE ------------------------------------------------------------------------- -->
+        <section id="tab-usage" class="page" hidden>
+          <header class="page-head"><h2 data-i18n="navUsage"></h2><p data-i18n="usageDesc"></p></header>
+          <div class="group">
+            <h3 data-i18n="hotkey"></h3>
+            <div class="list">
+              <div class="field"><span class="lbl"><b data-i18n="hotkeyKey"></b><small data-i18n="hotkeyHint"></small></span><button class="keycap" id="hotkey"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="hotkeyMouse"></b></span>
+                <select id="hotmouse">
+                  <option value="" data-i18n="mouseNone"></option>
+                  <option value="Middle" data-i18n="mouseMiddle"></option>
+                  <option value="XButton1" data-i18n="mouse4"></option>
+                  <option value="XButton2" data-i18n="mouse5"></option>
+                </select></div>
+            </div>
+          </div>
+          <div class="group">
+            <h3 data-i18n="behavior"></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="releaseRuns"></b><small data-i18n="releaseRunsHint"></small></span><input type="checkbox" id="release-runs"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="hoverOpen"></b><small data-i18n="hoverOpenHint"></small></span><input type="checkbox" id="hover-open"><i></i></label>
+              <label class="field range"><span class="lbl"><b data-i18n="dwell"></b></span>
+                <input type="range" id="dwell" min="150" max="900" step="10"><output id="dwell-out"></output></label>
+              <label class="field range"><span class="lbl"><b data-i18n="tap"></b></span>
+                <input type="range" id="tap" min="100" max="400" step="10"><output id="tap-out"></output></label>
+            </div>
+          </div>
+          <div class="group">
+            <h3 data-i18n="pages"></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="wheelPages"></b><small data-i18n="wheelHint"></small></span><input type="checkbox" id="wheel-pages"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="recentPage"></b></span><input type="checkbox" id="recent-page"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="digitsFavorites"></b><small data-i18n="digitsFavoritesHint"></small></span><input type="checkbox" id="digits-favorites"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="digitsDock"></b><small data-i18n="digitsDockHint"></small></span><input type="checkbox" id="digits-dock"><i></i></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH ------------------------------------------------------------------------ -->
+        <section id="tab-search" class="page" hidden>
+          <header class="page-head"><h2 data-i18n="pageSearch"></h2><p data-i18n="searchHint"></p></header>
+          <div class="group">
+            <h3 data-i18n="searchSources"></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="searchEnabled"></b></span><input type="checkbox" id="search-enabled"><i></i></label>
+              <div class="field"><span class="lbl"><b data-i18n="searchLayout"></b><small data-i18n="searchLayoutHint"></small></span>
+                <select id="search-layout">
+                  <option value="list" data-i18n="searchLayoutList"></option>
+                  <option value="radial" data-i18n="searchLayoutRadial"></option>
+                </select></div>
+              <label class="field range sub"><span class="lbl"><b data-i18n="flipSpeed"></b><small data-i18n="flipSpeedHint"></small></span>
+                <input type="range" id="flip-ms" min="0" max="2000" step="10"><output id="flip-out"></output></label>
+              <label class="field switch sub"><span class="lbl"><b data-i18n="searchCommands"></b></span><input type="checkbox" id="search-commands"><i></i></label>
+              <label class="field switch sub"><span class="lbl"><b data-i18n="searchEffects"></b></span><input type="checkbox" id="search-effects"><i></i></label>
+              <label class="field switch sub"><span class="lbl"><b data-i18n="searchPresets"></b></span><input type="checkbox" id="search-presets"><i></i></label>
+              <label class="field switch sub"><span class="lbl"><b data-i18n="searchScripts"></b></span><input type="checkbox" id="search-scripts"><i></i></label>
+            </div>
+          </div>
+          <div class="group">
+            <h3 data-i18n="indexTitle"></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="idxUserPresets"></b></span><input type="checkbox" id="search-userPresets"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="idxAeScripts"></b></span><input type="checkbox" id="search-aeScripts"><i></i></label>
+              <div class="folders" id="folders"></div>
+              <div class="field"><span class="lbl"><small id="index-stats"></small></span>
+                <button class="btn small" id="add-folder"><svg data-icon="folder-plus"></svg><span data-i18n="addFolder"></span></button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRESETS ----------------------------------------------------------------------- -->
+        <section id="tab-presets" class="page" hidden>
+          <header class="page-head"><h2 data-i18n="navPresets"></h2><p data-i18n="presetsDesc"></p></header>
+          <div class="group">
+            <h3 data-i18n="presetsAll"></h3>
+            <div class="list" id="preset-list"></div>
+          </div>
+          <div class="group">
+            <div class="list">
+              <div class="field"><span class="lbl"><b data-i18n="presetNewLong"></b></span><button class="btn small" id="preset-new"><svg data-icon="plus"></svg><span data-i18n="presetNew"></span></button></div>
+            </div>
+          </div>
+          <div class="group">
+            <h3 data-i18n="backup"></h3>
+            <div class="list">
+              <div class="field"><span class="lbl"><b data-i18n="exportLong"></b></span><button class="btn small" id="export" data-i18n="export"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="importLong"></b></span><button class="btn small" id="import" data-i18n="import"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="resetLong"></b><small data-i18n="resetHint"></small></span><button class="btn small danger" id="reset" data-i18n="reset"></button></div>
+            </div>
+          </div>
+          <div class="group" id="bk">
+            <h3 data-i18n="bkTitle"></h3>
+            <p class="hint" data-i18n="bkHint"></p>
+            <div class="list" id="bk-list"></div>
+            <button class="btn small ghost" id="bk-now" data-i18n="bkNow"></button>
+          </div>
+        </section>
+
+        <!-- APP --------------------------------------------------------------------------- -->
+        <section id="tab-app" class="page" hidden>
+          <header class="page-head"><h2 data-i18n="navApp"></h2><p data-i18n="appDesc"></p></header>
+          <div class="group">
+            <div class="list">
+              <div class="field"><span class="lbl"><b data-i18n="appStartLong"></b><small data-i18n="appStartHint"></small></span><button class="btn small" id="app-start" data-i18n="appStart"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="openDataLong"></b></span><button class="btn small" id="open-data" data-i18n="openData"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="tourLong"></b><small data-i18n="tourHint"></small></span><button class="btn small" id="tour-start" data-i18n="tourStart"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="uninstTitle"></b><small data-i18n="uninstHint"></small><label class="fb-check uninst-wipe"><input type="checkbox" id="uninst-wipe"><span data-i18n="uninstWipe"></span></label></span><button class="btn small danger" id="uninst" data-i18n="uninstBtn"></button></div>
+              <div class="field"><span class="lbl"><b data-i18n="langTitle"></b><small data-i18n="langHint"></small></span><select id="ui-lang"></select></div>
+            </div>
+          </div>
+          <div class="group" id="ek-group">
+            <h3>EDITKIT</h3>
+            <div class="list">
+              <div class="field ek-offer"><span class="lbl"><b id="ek-title"></b><small id="ek-body"></small></span><button class="btn small primary" id="ek-install" data-ek-install></button></div>
+            </div>
+            <p class="hint upd-status" id="ek-status" hidden></p>
+          </div>
+          <div class="group" id="upd">
+            <h3 data-i18n="updTitle"></h3>
+            <div class="list">
+              <div class="field"><span class="lbl"><b id="upd-version"></b><small id="upd-last"></small></span><button class="btn small" id="upd-check" data-i18n="updCheck"></button></div>
+              <div class="field" id="patch-row" hidden><span class="lbl"><b data-i18n="patchInUse"></b><small id="patch-info"></small></span><button class="btn small" id="patch-remove" data-i18n="patchRemove"></button></div>
+              <label class="field switch"><span class="lbl"><b data-i18n="updBeta"></b><small data-i18n="updBetaHint"></small></span><input type="checkbox" id="upd-beta"><i></i></label>
+              <div class="field upd-box" id="upd-box" hidden>
+                <span class="lbl"><b id="upd-new"></b><small id="upd-notes"></small></span>
+                <span class="upd-actions"><button class="btn small ghost" id="upd-page" data-i18n="updNotes" hidden></button><button class="btn small primary" id="upd-install" data-i18n="updInstall"></button></span>
+              </div>
+              <div class="field" id="upd-restore-row" hidden><span class="lbl"><b data-i18n="updRestore"></b><small id="upd-restore-hint"></small></span><button class="btn small" id="upd-restore" data-i18n="updRestoreBtn"></button></div>
+            </div>
+            <p class="hint upd-status" id="upd-status" hidden></p>
+            <button class="btn small ghost" id="upd-manual" data-i18n="updManual" hidden></button>
+          </div>
+          <div class="group" id="fb">
+            <h3 data-i18n="fbTitle"></h3>
+            <div class="list">
+              <label class="field switch"><span class="lbl"><b data-i18n="repTitle"></b><small data-i18n="repHint"></small></span><input type="checkbox" id="rep-on"><i></i></label>
+              <label class="field switch"><span class="lbl"><b data-i18n="usageTitle"></b><small data-i18n="usageHint"></small><small class="usage-what" id="usage-what"></small></span><input type="checkbox" id="usage-on"><i></i></label>
+              <div class="field"><span class="lbl"><b data-i18n="legalTitle"></b><small data-i18n="legalHint"></small></span><span class="upd-actions"><button class="btn small ghost" id="legal-privacy" data-i18n="legalPrivacy"></button><button class="btn small ghost" id="legal-license" data-i18n="legalLicense"></button></span></div>
+            </div>
+            <p class="hint" data-i18n="fbDesc"></p>
+            <form class="fb-form" id="fb-form" autocomplete="off">
+              <select id="fb-type">
+                <option value="idea" data-i18n="fbIdea"></option>
+                <option value="bug" data-i18n="fbBug"></option>
+                <option value="comment" data-i18n="fbComment"></option>
+              </select>
+              <textarea id="fb-message" rows="5" spellcheck="true"></textarea>
+              <div class="fb-row"><input type="text" id="fb-contact" maxlength="120"><small id="fb-count"></small></div>
+              <input type="text" id="fb-website" class="fb-hp" tabindex="-1" aria-hidden="true">
+              <label class="fb-check" id="fb-diag-row" hidden><input type="checkbox" id="fb-diag"><span><span data-i18n="fbDiag"></span><small class="fb-diag-note" data-i18n="fbDiagNote"></small></span></label>
+              <div class="fb-row"><small class="fb-privacy" data-i18n="fbPrivacy"></small><button class="btn small primary" id="fb-send" type="submit" data-i18n="fbSend"></button></div>
+              <p class="hint fb-status" id="fb-status" hidden></p>
+            </form>
+            <div class="fb-links"><button class="btn small ghost" id="fb-discord">Discord</button><button class="btn small ghost" id="fb-telegram">Telegram</button></div>
+          </div>
+          <div class="group" id="bitacora">
+            <h3 data-i18n="logTitle"></h3>
+            <div class="list egg-log" id="egg-log"></div>
+          </div>
+          <p class="hint about" id="about"></p>
+        </section>
+      </main>
+    </div>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-head">
+        <div class="search"><svg data-icon="search"></svg><input id="sheet-search" autocomplete="off" spellcheck="false"></div>
+        <button class="icon-btn" id="sheet-close"><svg data-icon="x"></svg></button>
+      </div>
+      <div class="chips" id="sheet-tabs"></div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+
+    <!-- welcome tour: a spotlight over one part of the panel and the step card -->
+    <div class="tour" id="tour" hidden>
+      <div class="tour-spot" id="tour-spot" hidden></div>
+      <div class="tour-card center" id="tour-card" role="dialog" aria-live="polite">
+        <div class="tour-dots" id="tour-dots"></div>
+        <h2 id="tour-title"></h2>
+        <p id="tour-body"></p>
+        <p class="tour-wait" id="tour-wait" hidden></p>
+        <div class="tour-buttons"><button class="btn small ghost" id="tour-skip" data-i18n="tourSkip"></button><span class="grow"></span><button class="btn small ghost" id="tour-back" data-i18n="tourBack"></button><button class="btn small" id="tour-act" data-i18n="appStart" hidden></button><button class="btn small primary" id="tour-next"></button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>OrbitBoot.js(["js/i18n.js", "js/common.js", "js/updates.js", "js/defs.js", "js/editor.js"]);</script>
+</body>
+</html>

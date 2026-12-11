@@ -1,0 +1,30 @@
+name: Proponer una función / Feature request
+description: Una idea para mejorar OrbitIt. / An idea to improve OrbitIt.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Busca antes si alguien ya lo propuso; si es así, deja tu 👍 allí.
+        Please check if someone already suggested it; if so, add your 👍 there.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué te gustaría poder hacer / What would you like to do
+      description: Cuéntalo desde tu forma de trabajar en After Effects. / Describe it from your After Effects workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo lo imaginas / How do you picture it
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Cómo lo haces ahora / How you do it today
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: Colaboración / Contribution
+      options:
+        - label: Me gustaría hacerlo yo con un pull request. / I'd like to build it myself with a pull request.

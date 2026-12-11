@@ -1,0 +1,11 @@
+{
+  "name": "orbitit-tests",
+  "private": true,
+  "description": "Pruebas de OrbitIt en Node (sin After Effects): host.jsx simulado, migraciones y conexión con EDITKIT",
+  "scripts": {
+    "test": "node test-host.js && node test-reverse.js && node test-migrate.js && node test-migrate-ek.js && node test-editkit-bus.js && node test-editkit-shapes.js && node test-editkit-api.js && node test-updates.js && node test-i18n.js"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0"
+  }
+}

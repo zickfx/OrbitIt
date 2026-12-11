@@ -1,0 +1,29 @@
+{
+  "updates": {
+    "manifest": "https://raw.githubusercontent.com/zickfx/orbitit-updates/main/version.json",
+    "beta": "https://raw.githubusercontent.com/zickfx/orbitit-updates/main/beta.json",
+    "messages": "https://raw.githubusercontent.com/zickfx/orbitit-updates/main/messages.json",
+    "patches": "https://raw.githubusercontent.com/zickfx/orbitit-updates/main/patches.json"
+  },
+  "feedback": {
+    "endpoint": "https://orbitit-feedback.editkit-build-tools.workers.dev/v1/feedback",
+    "ping": "https://orbitit-feedback.editkit-build-tools.workers.dev/v1/ping",
+    "minChars": 10,
+    "maxChars": 1200,
+    "timeoutMs": 20000
+  },
+  "community": {
+    "discord": "https://discord.com/invite/9at5ZfsySH",
+    "telegram": "https://t.me/zickhub/7077"
+  },
+  "donate": {
+    "paypal": "https://www.paypal.com/paypalme/rxlxs",
+    "kofi": "https://ko-fi.com/zickfx",
+    "bmc": "https://buymeacoffee.com/zickfx",
+    "site": "https://zickfx.com/"
+  },
+  "legal": {
+    "privacy": "https://github.com/zickfx/orbitit-updates/blob/main/PRIVACY.md",
+    "license": "https://github.com/zickfx/orbitit-updates/blob/main/LICENSE"
+  }
+}

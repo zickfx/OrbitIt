@@ -1,0 +1,57 @@
+name: Reportar un fallo / Bug report
+description: Algo no funciona como debería. / Something doesn't work as it should.
+labels: ["fallo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. Busca antes si ya hay un issue parecido.
+        Thanks for reporting. Please search for a similar issue first.
+  - type: input
+    id: orbitit
+    attributes:
+      label: Versión de OrbitIt / OrbitIt version
+      description: En el panel, pestaña App. / In the panel, App tab.
+      placeholder: "0.14.1"
+    validations:
+      required: true
+  - type: input
+    id: ae
+    attributes:
+      label: Versión de After Effects / After Effects version
+      placeholder: "2025 (25.6)"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Sistema / System
+      placeholder: "Windows 11"
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+      placeholder: |
+        1. Selecciono una capa
+        2. Pulso Tab
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas y qué pasó / What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Registro / Log
+      description: |
+        Si tiene que ver con la rueda, pega las últimas líneas de %APPDATA%\OrbitIt\orbitit.log.
+        If the wheel is involved, paste the last lines of %APPDATA%\OrbitIt\orbitit.log.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas u otros detalles / Screenshots or other details

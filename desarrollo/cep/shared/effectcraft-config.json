@@ -1,0 +1,905 @@
+{
+  "version": 3,
+  "_comment": "OrbitIt para EffectCraft (BETA). Menús propios; el atajo y la apariencia vienen de config.json. type effectcraft: cmd = id de comando de EffectCraft (menú), params opcionales; direct: true lo ejecuta sin diálogos.",
+  "effectcraft": {
+    "enabled": true,
+    "port": 9877,
+    "exe": ""
+  },
+  "activePreset": "EffectCraft",
+  "presets": {
+    "EffectCraft": {
+      "dock": [
+        {
+          "id": "ec-undo",
+          "label": {
+            "en": "Undo",
+            "es": "Deshacer"
+          },
+          "icon": "undo-2",
+          "type": "effectcraft",
+          "cmd": "edit.undo"
+        },
+        {
+          "id": "ec-redo",
+          "label": {
+            "en": "Redo",
+            "es": "Rehacer"
+          },
+          "icon": "redo-2",
+          "type": "effectcraft",
+          "cmd": "edit.redo"
+        },
+        {
+          "id": "ec-save",
+          "label": {
+            "en": "Save",
+            "es": "Guardar"
+          },
+          "icon": "save",
+          "type": "effectcraft",
+          "cmd": "file.save"
+        }
+      ],
+      "contexts": {
+        "project.items": [
+          {
+            "id": "ec-pi-dup",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          },
+          {
+            "id": "ec-pi-rq",
+            "label": {
+              "en": "Render Queue",
+              "es": "Cola de render"
+            },
+            "icon": "clapperboard",
+            "type": "effectcraft",
+            "cmd": "renderQueue.add",
+            "selectedComps": true
+          },
+          {
+            "id": "ec-pi-comp",
+            "label": {
+              "en": "Comp from Selection",
+              "es": "Comp. desde selección"
+            },
+            "icon": "film",
+            "type": "effectcraft",
+            "cmd": "file.newCompFromSelection",
+            "color": "#F5C04A"
+          },
+          {
+            "id": "ec-pi-folder",
+            "label": {
+              "en": "New Folder",
+              "es": "Nueva carpeta"
+            },
+            "icon": "folder-plus",
+            "type": "effectcraft",
+            "cmd": "project.newFolder"
+          }
+        ],
+        "project": [
+          {
+            "id": "ec-newcomp",
+            "label": {
+              "en": "New Comp",
+              "es": "Nueva comp."
+            },
+            "icon": "film",
+            "type": "effectcraft",
+            "cmd": "comp.new",
+            "color": "#F5C04A"
+          },
+          {
+            "id": "ec-import",
+            "label": {
+              "en": "Import",
+              "es": "Importar"
+            },
+            "icon": "import",
+            "type": "effectcraft",
+            "cmd": "file.import"
+          },
+          {
+            "id": "ec-folder",
+            "label": {
+              "en": "New Folder",
+              "es": "Nueva carpeta"
+            },
+            "icon": "folder-plus",
+            "type": "effectcraft",
+            "cmd": "project.newFolder"
+          },
+          {
+            "id": "ec-rq",
+            "label": {
+              "en": "Render Queue",
+              "es": "Cola de render"
+            },
+            "icon": "clapperboard",
+            "type": "effectcraft",
+            "cmd": "renderQueue.add"
+          },
+          {
+            "id": "ec-save2",
+            "label": {
+              "en": "Save",
+              "es": "Guardar"
+            },
+            "icon": "save",
+            "type": "effectcraft",
+            "cmd": "file.save"
+          }
+        ],
+        "comp": [
+          {
+            "id": "ec-new",
+            "label": {
+              "en": "New Layer",
+              "es": "Nueva capa"
+            },
+            "icon": "layers-2",
+            "color": "#8B7CFF",
+            "type": "folder",
+            "items": [
+              {
+                "id": "ec-text",
+                "label": {
+                  "en": "Text",
+                  "es": "Texto"
+                },
+                "icon": "type",
+                "type": "effectcraft",
+                "cmd": "layer.newText"
+              },
+              {
+                "id": "ec-solid",
+                "label": {
+                  "en": "Solid",
+                  "es": "Sólido"
+                },
+                "icon": "square",
+                "type": "effectcraft",
+                "cmd": "layer.newSolid"
+              },
+              {
+                "id": "ec-null",
+                "label": {
+                  "en": "Null",
+                  "es": "Nulo"
+                },
+                "icon": "circle-dashed",
+                "type": "effectcraft",
+                "cmd": "layer.newNull"
+              },
+              {
+                "id": "ec-shape",
+                "label": {
+                  "en": "Shape",
+                  "es": "Forma"
+                },
+                "icon": "shapes",
+                "type": "effectcraft",
+                "cmd": "layer.newShape"
+              },
+              {
+                "id": "ec-adjust",
+                "label": {
+                  "en": "Adjustment",
+                  "es": "Ajuste"
+                },
+                "icon": "sliders-horizontal",
+                "type": "effectcraft",
+                "cmd": "layer.newAdjustment"
+              },
+              {
+                "id": "ec-camera",
+                "label": {
+                  "en": "Camera",
+                  "es": "Cámara"
+                },
+                "icon": "camera",
+                "type": "effectcraft",
+                "cmd": "layer.newCamera"
+              }
+            ]
+          },
+          {
+            "id": "ec-precomp",
+            "label": {
+              "en": "Pre-compose",
+              "es": "Precomponer"
+            },
+            "icon": "box",
+            "type": "effectcraft",
+            "cmd": "layer.precompose"
+          },
+          {
+            "id": "ec-settings",
+            "label": {
+              "en": "Comp Settings",
+              "es": "Ajustes comp."
+            },
+            "icon": "settings-2",
+            "type": "effectcraft",
+            "cmd": "comp.settings",
+            "color": "#F5C04A"
+          },
+          {
+            "id": "ec-trim",
+            "label": {
+              "en": "Trim to Work Area",
+              "es": "Recortar a área"
+            },
+            "icon": "crop",
+            "type": "effectcraft",
+            "cmd": "comp.trimToWorkArea"
+          },
+          {
+            "id": "ec-rq2",
+            "label": {
+              "en": "Render Queue",
+              "es": "Cola de render"
+            },
+            "icon": "clapperboard",
+            "type": "effectcraft",
+            "cmd": "renderQueue.add"
+          },
+          {
+            "id": "ec-newcomp2",
+            "label": {
+              "en": "New Comp",
+              "es": "Nueva comp."
+            },
+            "icon": "film",
+            "type": "effectcraft",
+            "cmd": "comp.new"
+          }
+        ],
+        "layer": [
+          {
+            "id": "ec-precomp2",
+            "label": {
+              "en": "Pre-compose",
+              "es": "Precomponer"
+            },
+            "icon": "box",
+            "type": "effectcraft",
+            "cmd": "layer.precompose",
+            "color": "#8B7CFF"
+          },
+          {
+            "id": "ec-anchor",
+            "label": {
+              "en": "Center Anchor",
+              "es": "Centrar ancla"
+            },
+            "icon": "anchor",
+            "type": "effectcraft",
+            "cmd": "layer.centerAnchor"
+          },
+          {
+            "id": "ec-fit",
+            "label": {
+              "en": "Fit to Comp",
+              "es": "Ajustar a comp."
+            },
+            "icon": "maximize",
+            "type": "effectcraft",
+            "cmd": "layer.transform",
+            "params": {
+              "op": "fit"
+            }
+          },
+          {
+            "id": "ec-dup",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          },
+          {
+            "id": "ec-split",
+            "label": {
+              "en": "Split",
+              "es": "Dividir"
+            },
+            "icon": "scissors",
+            "type": "effectcraft",
+            "cmd": "edit.splitLayer"
+          },
+          {
+            "id": "ec-center",
+            "label": {
+              "en": "Center in View",
+              "es": "Centrar en vista"
+            },
+            "icon": "crosshair",
+            "type": "effectcraft",
+            "cmd": "layer.transform",
+            "params": {
+              "op": "center"
+            }
+          },
+          {
+            "id": "ec-solo",
+            "label": {
+              "en": "Solo",
+              "es": "Solo"
+            },
+            "icon": "eye",
+            "type": "effectcraft",
+            "cmd": "layer.setSwitch",
+            "params": {
+              "switch": "solo"
+            }
+          },
+          {
+            "id": "ec-lock",
+            "label": {
+              "en": "Lock",
+              "es": "Bloquear"
+            },
+            "icon": "lock",
+            "type": "effectcraft",
+            "cmd": "layer.setSwitch",
+            "params": {
+              "switch": "lock"
+            }
+          }
+        ],
+        "layers.multi": [
+          {
+            "id": "ec-seq",
+            "label": {
+              "en": "Sequence Layers",
+              "es": "Secuenciar capas"
+            },
+            "icon": "list-ordered",
+            "type": "effectcraft",
+            "cmd": "layer.sequence",
+            "color": "#5AB0FF"
+          },
+          {
+            "id": "ec-precomp3",
+            "label": {
+              "en": "Pre-compose",
+              "es": "Precomponer"
+            },
+            "icon": "box",
+            "type": "effectcraft",
+            "cmd": "layer.precompose",
+            "color": "#8B7CFF"
+          },
+          {
+            "id": "ec-dup2",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          },
+          {
+            "id": "ec-fit2",
+            "label": {
+              "en": "Fit to Comp",
+              "es": "Ajustar a comp."
+            },
+            "icon": "maximize",
+            "type": "effectcraft",
+            "cmd": "layer.transform",
+            "params": {
+              "op": "fit"
+            }
+          }
+        ],
+        "layer.text": [
+          {
+            "id": "ec-tx-type",
+            "label": {
+              "en": "Typewriter",
+              "es": "Máquina de escribir"
+            },
+            "icon": "text-cursor-input",
+            "type": "effectcraft",
+            "cmd": "layer.applyTextPreset",
+            "params": {
+              "preset": "typewriter"
+            },
+            "color": "#FF7A59"
+          },
+          {
+            "id": "ec-tx-fade",
+            "label": {
+              "en": "Fade Up Characters",
+              "es": "Aparecer letras"
+            },
+            "icon": "type",
+            "type": "effectcraft",
+            "cmd": "layer.applyTextPreset",
+            "params": {
+              "preset": "fadeUpCharacters"
+            },
+            "color": "#FF7A59"
+          },
+          {
+            "id": "ec-tx-anpos",
+            "label": {
+              "en": "Animate Position",
+              "es": "Animar posición"
+            },
+            "icon": "move",
+            "type": "effectcraft",
+            "cmd": "layer.addTextAnimator",
+            "params": {
+              "properties": [
+                "position"
+              ]
+            }
+          },
+          {
+            "id": "ec-tx-anop",
+            "label": {
+              "en": "Animate Opacity",
+              "es": "Animar opacidad"
+            },
+            "icon": "eye",
+            "type": "effectcraft",
+            "cmd": "layer.addTextAnimator",
+            "params": {
+              "properties": [
+                "opacity"
+              ]
+            }
+          },
+          {
+            "id": "ec-tx-shapes",
+            "label": {
+              "en": "Shapes from Text",
+              "es": "Formas desde texto"
+            },
+            "icon": "shapes",
+            "type": "effectcraft",
+            "cmd": "layer.create",
+            "params": {
+              "op": "shapesFromText"
+            }
+          },
+          {
+            "id": "ec-tx-rmanim",
+            "label": {
+              "en": "Remove Animators",
+              "es": "Quitar animadores"
+            },
+            "icon": "eraser",
+            "type": "effectcraft",
+            "cmd": "text.removeAllAnimators"
+          },
+          {
+            "id": "ec-tx-dup",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          },
+          {
+            "id": "ec-tx-pre",
+            "label": {
+              "en": "Pre-compose",
+              "es": "Precomponer"
+            },
+            "icon": "box",
+            "type": "effectcraft",
+            "cmd": "layer.precompose",
+            "color": "#8B7CFF"
+          }
+        ],
+        "layer.camera": [
+          {
+            "id": "ec-cam-set",
+            "label": {
+              "en": "Camera Settings",
+              "es": "Ajustes de cámara"
+            },
+            "icon": "camera",
+            "type": "effectcraft",
+            "cmd": "layer.cameraSettings",
+            "color": "#5AB0FF"
+          },
+          {
+            "id": "ec-cam-orient",
+            "label": {
+              "en": "Auto-Orient",
+              "es": "Autoorientar"
+            },
+            "icon": "rotate-3d",
+            "type": "effectcraft",
+            "cmd": "layer.autoOrient"
+          },
+          {
+            "id": "ec-cam-reset",
+            "label": {
+              "en": "Reset 3D View",
+              "es": "Reiniciar vista 3D"
+            },
+            "icon": "refresh-cw",
+            "type": "effectcraft",
+            "cmd": "view.reset3DView"
+          },
+          {
+            "id": "ec-cam-dup",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          }
+        ],
+        "layer.audio": [
+          {
+            "id": "ec-au-keys",
+            "label": {
+              "en": "Audio to Keyframes",
+              "es": "Audio a keyframes"
+            },
+            "icon": "audio-lines",
+            "type": "effectcraft",
+            "cmd": "keys.audioToKeyframes",
+            "color": "#3DD6A0"
+          },
+          {
+            "id": "ec-au-solo",
+            "label": {
+              "en": "Solo",
+              "es": "Solo"
+            },
+            "icon": "volume-2",
+            "type": "effectcraft",
+            "cmd": "layer.setSwitch",
+            "params": {
+              "switch": "solo"
+            }
+          },
+          {
+            "id": "ec-au-split",
+            "label": {
+              "en": "Split",
+              "es": "Dividir"
+            },
+            "icon": "scissors",
+            "type": "effectcraft",
+            "cmd": "edit.splitLayer"
+          },
+          {
+            "id": "ec-au-dup",
+            "label": {
+              "en": "Duplicate",
+              "es": "Duplicar"
+            },
+            "icon": "copy",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate"
+          },
+          {
+            "id": "ec-au-pre",
+            "label": {
+              "en": "Pre-compose",
+              "es": "Precomponer"
+            },
+            "icon": "box",
+            "type": "effectcraft",
+            "cmd": "layer.precompose",
+            "color": "#8B7CFF"
+          }
+        ],
+        "keys": [
+          {
+            "id": "ec-easy",
+            "label": {
+              "en": "Easy Ease",
+              "es": "Easy Ease"
+            },
+            "icon": "spline",
+            "type": "effectcraft",
+            "cmd": "keys.easyEase",
+            "color": "#3DD6A0"
+          },
+          {
+            "id": "ec-in",
+            "label": {
+              "en": "Ease In",
+              "es": "Ease In"
+            },
+            "icon": "trending-down",
+            "type": "effectcraft",
+            "cmd": "keys.easyEaseIn",
+            "color": "#3DD6A0"
+          },
+          {
+            "id": "ec-out",
+            "label": {
+              "en": "Ease Out",
+              "es": "Ease Out"
+            },
+            "icon": "trending-up",
+            "type": "effectcraft",
+            "cmd": "keys.easyEaseOut",
+            "color": "#3DD6A0"
+          },
+          {
+            "id": "ec-hold",
+            "label": {
+              "en": "Hold",
+              "es": "Mantener"
+            },
+            "icon": "pause",
+            "type": "effectcraft",
+            "cmd": "keys.toggleHold"
+          },
+          {
+            "id": "ec-rev",
+            "label": {
+              "en": "Reverse Keyframes",
+              "es": "Invertir keyframes"
+            },
+            "icon": "repeat",
+            "type": "effectcraft",
+            "cmd": "keys.timeReverse"
+          },
+          {
+            "id": "ec-copy",
+            "label": {
+              "en": "Copy",
+              "es": "Copiar"
+            },
+            "icon": "clipboard",
+            "type": "effectcraft",
+            "cmd": "edit.copy"
+          },
+          {
+            "id": "ec-paste",
+            "label": {
+              "en": "Paste",
+              "es": "Pegar"
+            },
+            "icon": "clipboard-paste",
+            "type": "effectcraft",
+            "cmd": "edit.paste"
+          }
+        ],
+        "prop": [
+          {
+            "id": "ec-pr-key",
+            "label": {
+              "en": "Add Keyframe",
+              "es": "Añadir keyframe"
+            },
+            "icon": "diamond",
+            "type": "effectcraft",
+            "cmd": "anim.addKeyframe",
+            "color": "#3DD6A0"
+          },
+          {
+            "id": "ec-pr-expr",
+            "label": {
+              "en": "Add Expression",
+              "es": "Añadir expresión"
+            },
+            "icon": "code",
+            "type": "effectcraft",
+            "cmd": "prop.setExpression",
+            "color": "#F5C04A"
+          },
+          {
+            "id": "ec-pr-sep",
+            "label": {
+              "en": "Separate Dimensions",
+              "es": "Separar dimensiones"
+            },
+            "icon": "split",
+            "type": "effectcraft",
+            "cmd": "prop.separateDimensions"
+          },
+          {
+            "id": "ec-pr-e2k",
+            "label": {
+              "en": "Expression to Keyframes",
+              "es": "Expresión a keyframes"
+            },
+            "icon": "variable",
+            "type": "effectcraft",
+            "cmd": "prop.convertExpressionToKeyframes"
+          },
+          {
+            "id": "ec-pr-copy",
+            "label": {
+              "en": "Copy",
+              "es": "Copiar"
+            },
+            "icon": "clipboard",
+            "type": "effectcraft",
+            "cmd": "edit.copy"
+          },
+          {
+            "id": "ec-pr-paste",
+            "label": {
+              "en": "Paste",
+              "es": "Pegar"
+            },
+            "icon": "clipboard-paste",
+            "type": "effectcraft",
+            "cmd": "edit.paste"
+          }
+        ],
+        "prop.effect": [
+          {
+            "id": "ec-fx-dup",
+            "label": {
+              "en": "Duplicate Effect",
+              "es": "Duplicar efecto"
+            },
+            "icon": "copy-plus",
+            "type": "effectcraft",
+            "cmd": "edit.duplicate",
+            "color": "#FF7A59"
+          },
+          {
+            "id": "ec-fx-last",
+            "label": {
+              "en": "Last Effect",
+              "es": "Último efecto"
+            },
+            "icon": "sparkles",
+            "type": "effectcraft",
+            "cmd": "effect.applyLast"
+          },
+          {
+            "id": "ec-fx-copy",
+            "label": {
+              "en": "Copy",
+              "es": "Copiar"
+            },
+            "icon": "clipboard",
+            "type": "effectcraft",
+            "cmd": "edit.copy"
+          },
+          {
+            "id": "ec-fx-paste",
+            "label": {
+              "en": "Paste",
+              "es": "Pegar"
+            },
+            "icon": "clipboard-paste",
+            "type": "effectcraft",
+            "cmd": "edit.paste"
+          },
+          {
+            "id": "ec-fx-rmall",
+            "label": {
+              "en": "Remove All",
+              "es": "Quitar todos"
+            },
+            "icon": "trash-2",
+            "type": "effectcraft",
+            "cmd": "effect.removeAll",
+            "color": "#FF6B6B"
+          }
+        ],
+        "default": [
+          {
+            "id": "ec-new",
+            "label": {
+              "en": "New Layer",
+              "es": "Nueva capa"
+            },
+            "icon": "layers-2",
+            "color": "#8B7CFF",
+            "type": "folder",
+            "items": [
+              {
+                "id": "ec-text",
+                "label": {
+                  "en": "Text",
+                  "es": "Texto"
+                },
+                "icon": "type",
+                "type": "effectcraft",
+                "cmd": "layer.newText"
+              },
+              {
+                "id": "ec-solid",
+                "label": {
+                  "en": "Solid",
+                  "es": "Sólido"
+                },
+                "icon": "square",
+                "type": "effectcraft",
+                "cmd": "layer.newSolid"
+              },
+              {
+                "id": "ec-null",
+                "label": {
+                  "en": "Null",
+                  "es": "Nulo"
+                },
+                "icon": "circle-dashed",
+                "type": "effectcraft",
+                "cmd": "layer.newNull"
+              },
+              {
+                "id": "ec-shape",
+                "label": {
+                  "en": "Shape",
+                  "es": "Forma"
+                },
+                "icon": "shapes",
+                "type": "effectcraft",
+                "cmd": "layer.newShape"
+              },
+              {
+                "id": "ec-adjust",
+                "label": {
+                  "en": "Adjustment",
+                  "es": "Ajuste"
+                },
+                "icon": "sliders-horizontal",
+                "type": "effectcraft",
+                "cmd": "layer.newAdjustment"
+              },
+              {
+                "id": "ec-camera",
+                "label": {
+                  "en": "Camera",
+                  "es": "Cámara"
+                },
+                "icon": "camera",
+                "type": "effectcraft",
+                "cmd": "layer.newCamera"
+              }
+            ]
+          },
+          {
+            "id": "ec-newcomp3",
+            "label": {
+              "en": "New Comp",
+              "es": "Nueva comp."
+            },
+            "icon": "film",
+            "type": "effectcraft",
+            "cmd": "comp.new",
+            "color": "#F5C04A"
+          },
+          {
+            "id": "ec-import2",
+            "label": {
+              "en": "Import",
+              "es": "Importar"
+            },
+            "icon": "import",
+            "type": "effectcraft",
+            "cmd": "file.import"
+          }
+        ],
+        "favorites": []
+      }
+    }
+  }
+}

@@ -1,0 +1,426 @@
+--- a/cep/jsx/host.jsx
++++ b/cep/jsx/host.jsx
+@@ -152,18 +152,23 @@
+         }
+         var layers = c.selectedLayers, keys = 0, title2 = c.name, view = viewerFocus(), props = [];
+         if (layers.length) {
+-            var kp = keyedProps(c);
++            var kp = keyedProps(c), propChain = [], whole = false;
+             for (i = 0; i < kp.length; i++) keys += kp[i].selectedKeys.length;
+-            if (keys) chain.push("keys");
+-            else {
+-                props = selectedProps(c);
+-                if (props.length) {
+-                    var k0 = propKind(props[0]), same = true;
+-                    for (i = 1; i < props.length; i++) if (propKind(props[i]) !== k0) same = false;
+-                    if (same) chain.push("prop." + k0);
+-                    chain.push("prop");
+-                }
++            props = selectedProps(c);
++            if (props.length) {
++                var k0 = propKind(props[0]), same = true;
++                for (i = 1; i < props.length; i++) if (propKind(props[i]) !== k0) same = false;
++                if (same) propChain.push("prop." + k0);
++                propChain.push("prop");
+             }
++            if (keys && props.length) {
++                // Clicking a property's name selects all of its keyframes too: then the property
++                // is what the user picked, and its keyframes are the second context.
++                whole = true;
++                for (i = 0; i < kp.length; i++) if (kp[i].selectedKeys.length < kp[i].numKeys) whole = false;
++            }
++            if (whole) { chain = chain.concat(propChain); chain.push("keys"); }
++            else { if (keys) chain.push("keys"); chain = chain.concat(propChain); }
+             if (view === "comp" || view === "layer") chain.push("viewer.layer");
+             if (layers.length > 1) chain.push("layers.multi");
+             var l0 = layers[0];
+@@ -171,7 +176,7 @@
+             if (isAV(l0) && l0.threeDLayer) chain.push("layer.3d");
+             chain.push("layer");
+             // NB: ExtendScript mis-evaluates chained ternaries (a ? b : c ? d : e) — keep if/else.
+-            if (keys) title2 = keys + (keys > 1 ? " keyframes" : " keyframe");
++            if (keys && !whole) title2 = keys + (keys > 1 ? " keyframes" : " keyframe");
+             else if (props.length === 1) title2 = props[0].name;
+             else if (props.length > 1) title2 = props.length + T(" propiedades", " properties");
+             else if (layers.length === 1) title2 = l0.name;
+--- a/cep/js/defs.js
++++ b/cep/js/defs.js
+@@ -75,6 +75,8 @@
+     { key: "comp", icon: "film", es: "Comp", en: "Comp", base: true },
+     { key: "layer", icon: "layers", es: "Capa", en: "Layer", base: true },
+     { key: "keys", icon: "spline", es: "Keyframes", en: "Keyframes", base: true },
++    { key: "favorites", icon: "star", es: "Favoritos", en: "Favorites", base: true,
++      hint: { es: "Siempre en el anillo exterior, en cualquier contexto", en: "Always on the outer ring, in every context" } },
+     { key: "layer.text", icon: "type", es: "Texto", en: "Text" },
+     { key: "layer.shape", icon: "shapes", es: "Forma", en: "Shape" },
+     { key: "layer.camera", icon: "video", es: "Cámara", en: "Camera" },
+--- a/cep/js/editor.js
++++ b/cep/js/editor.js
+@@ -198,6 +198,7 @@
+       });
+     } else {
+       html += `<span class="cur">${esc(L(ctx))}</span><span class="sep">·</span><span>${levelItems().length} ${S("items")}</span>`;
++      if (ctx && ctx.hint) html += `<span class="sep">·</span><span>${esc(L(ctx.hint))}</span>`;
+       if (ctx && !ctx.base) html += `<span class="grow"></span><button id="rm-ctx" title="${S("removeContext")}">${iconSvg("x")}</button>`;
+     }
+     $("#crumbs").innerHTML = html;
+--- a/nativo/src/Controller.cs
++++ b/nativo/src/Controller.cs
+@@ -19,6 +19,7 @@
+             public string Title, Subtitle;
+             public Color? Color;
+             public int CX, CY;
++            public List<MenuEntry> Outer;   // ambient outer ring (top level only)
+         }
+
+         Config _cfg;
+@@ -205,7 +206,9 @@
+                 string title = string.IsNullOrEmpty(_ctxTitle) ? ContextTitle(ctxName) : _ctxTitle;
+                 // with several presets the subtitle names the page; otherwise the context
+                 string sub = _pages.Count(p => !p.Recent) > 1 ? page.Name : ContextTitle(ctxName);
+-                _cur = new Level { Items = items, Title = title, Subtitle = sub == title ? "" : sub };
++                var outer = OuterRing(page.Preset.Contexts, ctxName, items, out var secondName);
++                if (secondName != null && _pages.Count(p => !p.Recent) <= 1) sub = ContextTitle(ctxName) + " · " + ContextTitle(secondName);
++                _cur = new Level { Items = items, Title = title, Subtitle = sub == title ? "" : sub, Outer = outer };
+             }
+             ShowLevel(_cur, px, py);
+             _view.SetPages(_pages.Count, index, _pages[_pages.Count - 1].Recent);
+@@ -239,6 +242,70 @@
+             else Close();
+         }
+
++        public const string FavoritesKey = "favorites";
++        const int OuterMax = 14;
++
++        /// Ambient outer ring: the next context of the chain that adds something (keyframes under a
++        /// property, the layer under a text layer…), then a gap, then the user's favourites.
++        /// Anything past OuterMax goes into a "More" folder.
++        List<MenuEntry> OuterRing(Dictionary<string, List<MenuEntry>> contexts, string primary, List<MenuEntry> primaryItems, out string secondName)
++        {
++            secondName = null;
++            var outer = new List<MenuEntry>();
++            if (_chain == null) return outer;
++            var seen = new HashSet<string>((primaryItems ?? new List<MenuEntry>()).Select(Signature));
++            string Family(string k) => k.StartsWith("prop") ? "prop" : k.StartsWith("project") ? "project" : k;
++            var chain = _chain.ToList();
++            int start = chain.IndexOf(primary);
++            if (start >= 0)
++                for (int i = start + 1; i < chain.Count; i++)
++                {
++                    string k = chain[i];
++                    if (k == "default" || k == FavoritesKey || Family(k) == Family(primary)) continue;
++                    if (k == "comp" && primary != "viewer.comp") continue;     // the comp menu is always one step away
++                    if (k == "project" && !primary.StartsWith("project.")) continue;
++                    if (!contexts.TryGetValue(k, out var list) || list.Count == 0) continue;
++                    var fresh = list.Where(e => !seen.Contains(Signature(e))).ToList();
++                    if (fresh.Count == 0) continue;
++                    outer.AddRange(fresh);
++                    secondName = k;
++                    break;
++                }
++            if (contexts.TryGetValue(FavoritesKey, out var fav) && fav.Count > 0 && primary != FavoritesKey)
++            {
++                var favs = fav.Where(e => !seen.Contains(Signature(e))).ToList();
++                if (outer.Count > 0 && favs.Count > 0) outer.Add(null);
++                outer.AddRange(favs);
++            }
++            if (outer.Count > OuterMax)
++            {
++                var more = new MenuEntry { Id = "outer-more", Type = "folder", Icon = "ellipsis", Label = S("Más", "More") };
++                more.Items = outer.Skip(OuterMax - 1).Where(e => e != null).ToList();
++                outer = outer.Take(OuterMax - 1).ToList();
++                if (outer.Count > 0 && outer[outer.Count - 1] == null) outer.RemoveAt(outer.Count - 1);
++                outer.Add(more);
++            }
++            return outer;
++        }
++
++        /// What an entry does, so the same action isn't offered twice on both rings.
++        static string Signature(MenuEntry e)
++        {
++            if (e == null) return "";
++            var r = e.Raw;
++            if (r == null) return e.Type + ":" + e.Id;
++            string args = r.TryGetValue("args", out var a) && a is Dictionary<string, object> ad
++                ? string.Join(",", ad.OrderBy(kv => kv.Key).Select(kv => kv.Key + "=" + Convert.ToString(kv.Value, CultureInfo.InvariantCulture))) : "";
++            switch (e.Type)
++            {
++                case "action": return "a:" + r.Str("action") + "(" + args + ")";
++                case "command": return "c:" + (r.Str("ref") ?? Convert.ToString(r.TryGetValue("cmd", out var c) ? c : "", CultureInfo.InvariantCulture));
++                case "effect": return "e:" + r.Str("matchName");
++                case "preset": case "script": return e.Type + ":" + r.Str("path");
++                default: return e.Type + ":" + e.Id;
++            }
++        }
++
+         string ContextTitle(string ctx)
+         {
+             switch (ctx)
+@@ -247,6 +314,7 @@
+                 case "comp": return S("Composición", "Composition");
+                 case "keys": return "Keyframes";
+                 case "default": return "OrbitIt";
++                case FavoritesKey: return S("Favoritos", "Favorites");
+                 case "layers.multi": return S("Varias capas", "Several layers");
+                 case "layer.3d": return S("Capa 3D", "3D layer");
+                 case "layer.text": return S("Texto", "Text");
+@@ -280,7 +348,7 @@
+             _win.PlaceAt(px, py, _cfg.Scale);
+             lvl.CX = _win.CenterX; lvl.CY = _win.CenterY;
+             _query = ""; _caret = _anchor = 0;
+-            _view.SetMenu(lvl.Items, lvl.Title, lvl.Subtitle, _stack.Count > 0, lvl.Color, !_bridge.Connected, _dock);
++            _view.SetMenu(lvl.Items, lvl.Title, lvl.Subtitle, _stack.Count > 0, lvl.Color, !_bridge.Connected, _dock, lvl.Outer);
+             _lastZone = Zone.None; _lastHover = -1;
+             Native.GetCursorPos(out var p);
+             UpdatePointer(p.X, p.Y);
+@@ -328,6 +396,7 @@
+                     if (_view.SubParent == index && !fromRelease) _view.CloseSub();
+                     else _view.OpenSub(index);
+                 }
++                else if (zone == Zone.Sub && !_view.SubOpen) EnterFolder(e);   // folder on the ambient ring
+                 else if (zone == Zone.Sub)
+                 {
+                     // Drill down: the open folder becomes the main ring, the nested one unfolds outside.
+@@ -448,7 +517,7 @@
+                 var h = _view.Hovered;
+                 // Only clicks on a segment/button act; a click outside the ring goes back or closes.
+                 if (h != null && _view.PointerOnItem) Activate(h, _view.HoverZone, _view.HoverIndex, false);
+-                else if (!_view.PointerOnPanel) Back();
++                else if (!_view.PointerOnPanel && !_view.PointerOnGap) Back();
+             }
+             else if (b == Btn.Right) Back();
+         }
+--- a/nativo/src/RadialView.cs
++++ b/nativo/src/RadialView.cs
+@@ -20,6 +20,7 @@
+         public const double DockY = ROut + 46, DockR = 17, DockSpacing = 44;  // floating buttons
+         const double HitMargin = 10;                                          // grace beyond a ring's edge
+         const double SubMaxStep = 0.5;                                       // ~29° per outer item
++        const double AmbMaxStep = 0.42;                                      // ~24° per ambient item
+         public static double HalfExtent => SubOut + 26;
+         /// Radius kept on-screen when placing near monitor edges (ring + dock).
+         public static double ClampRadius => DockY + DockR + 10;
+@@ -48,6 +49,16 @@
+         List<MenuEntry> _sub = new List<MenuEntry>();
+         double _subA0, _subStep, _subVis, _subOpenedAt;
+         bool _dockBlocked;
++        // ambient outer ring: second context + favourites, shown whenever no folder is unfolded.
++        // A null entry is a gap that separates the two groups.
++        List<MenuEntry> _amb = new List<MenuEntry>();
++        double _ambA0, _ambStep;
++        bool AmbShown => _subParent < 0 && _amb.Count > 0 && !Searching;
++        /// Something is drawn on the outer ring: an unfolded folder or the ambient ring.
++        bool OuterShown => (SubOpen && _sub.Count > 0) || AmbShown;
++        List<MenuEntry> Outer => SubOpen ? _sub : AmbShown ? _amb : _sub;
++        double OuterA0 => SubOpen ? _subA0 : _ambA0;
++        double OuterStep => SubOpen ? _subStep : _ambStep;
+
+         Zone _zone = Zone.None;           // raw pointer zone
+         int _index = -1;
+@@ -74,6 +85,9 @@
+         public bool PointerOnItem => _zone == Zone.Main || _zone == Zone.Sub || _zone == Zone.Dock;
+         /// List search: the pointer is over the panel but not on a result (clicks there do nothing).
+         public bool PointerOnPanel => ListMode && _onPanel;
++        /// On the gap between the two groups of the ambient ring: a click there does nothing.
++        public bool PointerOnGap => _onGap;
++        bool _onGap;
+         public int SubParent => _subParent;
+         public bool SubOpen => _subParent >= 0;
+         public MenuEntry Hovered => EntryAt(HoverZone, HoverIndex);
+@@ -82,7 +96,7 @@
+
+         public MenuEntry EntryAt(Zone z, int i)
+         {
+-            var list = z == Zone.Main ? _items : z == Zone.Sub ? _sub : z == Zone.Dock ? _dock : null;
++            var list = z == Zone.Main ? _items : z == Zone.Sub ? Outer : z == Zone.Dock ? _dock : null;
+             return list != null && i >= 0 && i < list.Count ? list[i] : null;
+         }
+
+@@ -108,16 +122,18 @@
+         double Now => _clock.Elapsed.TotalMilliseconds;
+
+         public void SetMenu(List<MenuEntry> items, string title, string subtitle, bool canGoBack, Color? inherit,
+-                            bool disconnected, List<MenuEntry> dock)
++                            bool disconnected, List<MenuEntry> dock, List<MenuEntry> outer = null)
+         {
+             _items = items ?? new List<MenuEntry>();
+             _dock = dock ?? new List<MenuEntry>();
++            _amb = outer ?? new List<MenuEntry>();
+             _title = title ?? ""; _subtitle = subtitle ?? "";
+             _canGoBack = canGoBack; _inherit = inherit; _disconnected = disconnected;
+             _h = new double[_items.Count];
+             _hd = new double[_dock.Count];
+-            _subParent = -1; _sub = new List<MenuEntry>(); _hs = new double[0]; _subVis = 0;
++            _subParent = -1; _sub = new List<MenuEntry>(); _hs = new double[_amb.Count]; _subVis = 0;
+             _dockBlocked = false;   // a ring left open over the dock on the last level must not hide it here
++            LayoutAmbient();
+             _zone = Zone.Center; _index = -1;
+             _query = null;
+             _flash = -1; _flashZone = Zone.None;
+@@ -151,11 +167,29 @@
+             if (_subParent < 0) return;
+             _subParent = -1;
+             _sub = new List<MenuEntry>();
+-            _hs = new double[0];
++            _hs = new double[_amb.Count];
+             UpdateDockBlocked();
+             Kick();
+         }
+
++        /// Angle at the middle of ambient slot `i` (tests and renders).
++        public double AmbientAngle(int i) => _ambA0 + (i + 0.5) * _ambStep;
++
++        /// The ambient ring sits centred at the top and stops short of the dock at the bottom.
++        void LayoutAmbient()
++        {
++            int n = _amb.Count;
++            if (n == 0) { _ambStep = 0; _ambA0 = 0; return; }
++            double span = 2 * Math.PI;
++            if (_dock.Count > 0)
++            {
++                double halfW = (_dock.Count - 1) * DockSpacing / 2 + DockR + 6;
++                span -= 2 * (Math.Atan2(halfW, DockY) + 0.1);
++            }
++            _ambStep = Math.Min(AmbMaxStep, span / n);
++            _ambA0 = -Math.PI / 2 - _ambStep * n / 2;
++        }
++
+         /// The dock hides while an outer ring sweeps over the bottom of the menu.
+         void UpdateDockBlocked()
+         {
+@@ -220,6 +254,7 @@
+             _query = null; _scroll = 0;
+             _items = items ?? new List<MenuEntry>();
+             _h = new double[_items.Count];
++            _hs = new double[_amb.Count];
+             SetPointer(_px, _py, _dead);
+         }
+
+@@ -288,6 +323,7 @@
+             _px = dx; _py = dy;
+             _pDist = Math.Sqrt(dx * dx + dy * dy);
+             _pAngle = Math.Atan2(dy, dx);
++            _onGap = false;
+             Zone zone = Zone.None; int idx = -1;
+
+             if (ListMode)
+@@ -316,12 +352,14 @@
+                 {
+                     // Hits are bounded to the drawn rings (plus a small margin): pointing past
+                     // them selects nothing, so a click out there never runs a segment.
+-                    if (SubOpen && _sub.Count > 0 && _pDist >= ROut + 4 && _pDist <= SubOut + HitMargin)
++                    if (OuterShown && _pDist >= ROut + 4 && _pDist <= SubOut + HitMargin)
+                     {
+-                        double rel = Norm(_pAngle - _subA0), total = _subStep * _sub.Count;
+-                        if (rel < total) { zone = Zone.Sub; idx = Math.Min(_sub.Count - 1, (int)(rel / _subStep)); }
+-                        else if (rel < total + _subStep * 0.35) { zone = Zone.Sub; idx = _sub.Count - 1; }
+-                        else if (rel > 2 * Math.PI - _subStep * 0.35) { zone = Zone.Sub; idx = 0; }
++                        var outer = Outer; double a0 = OuterA0, stp = OuterStep;
++                        double rel = Norm(_pAngle - a0), total = stp * outer.Count;
++                        if (rel < total) { zone = Zone.Sub; idx = Math.Min(outer.Count - 1, (int)(rel / stp)); }
++                        else if (rel < total + stp * 0.35) { zone = Zone.Sub; idx = outer.Count - 1; }
++                        else if (rel > 2 * Math.PI - stp * 0.35) { zone = Zone.Sub; idx = 0; }
++                        if (zone == Zone.Sub && outer[idx] == null) { zone = Zone.None; idx = -1; _onGap = true; }   // the gap between groups
+                     }
+                     if (zone == Zone.None && _items.Count > 0 && _pDist <= ROut + HitMargin)
+                     {
+@@ -370,7 +408,7 @@
+             _open = _phaseFrom + (_phaseTo - _phaseFrom) * eased;
+             if (p < 1) settled = false;
+             // keep drawing until the staggered segments and the dock have faded in
+-            if (_phaseTo > 0 && t - _phaseStart < Math.Max(250, 150 + 14 * _items.Count)) settled = false;
++            if (_phaseTo > 0 && t - _phaseStart < Math.Max(Math.Max(250, 150 + 14 * _items.Count), AmbShown ? 250 + 12 * _amb.Count : 0)) settled = false;
+             if (ListMode && t - _listOpenedAt < 200 + 12 * _items.Count) settled = false;
+             if (_flipFrom != null)
+             {
+@@ -527,6 +565,7 @@
+             if (ListMode) { DrawList(dc, t); return; }
+             DrawShadow(dc, ROut, T.ShadowAlpha);
+             if (SubOpen) DrawShadow(dc, SubOut - 10, T.ShadowAlpha * 0.7 * _subVis);
++            else if (AmbShown) DrawShadow(dc, SubOut - 10, T.ShadowAlpha * 0.5 * _open);
+
+             int n = _items.Count;
+             double step = n > 0 ? 2 * Math.PI / n : 0;
+@@ -535,11 +574,11 @@
+             {
+                 // AE-like: one solid panel behind the ring, so gaps read as panel dividers
+                 dc.DrawEllipse(new SolidColorBrush(T.Center), new Pen(new SolidColorBrush(T.CenterLine), 1), new Point(0, 0), ROut + 1, ROut + 1);
+-                if (SubOpen && _sub.Count > 0)
++                if (OuterShown)
+                 {
+-                    double a0 = _subA0, a1 = _subA0 + _subStep * _sub.Count;
++                    double a0 = OuterA0, a1 = OuterA0 + OuterStep * Outer.Count;
+                     if (a1 - a0 >= 2 * Math.PI - 1e-6) a1 = a0 + 2 * Math.PI - 1e-4;
+-                    dc.PushOpacity(_subVis);
++                    dc.PushOpacity(SubOpen ? _subVis : _open);
+                     dc.DrawGeometry(new SolidColorBrush(T.Center), new Pen(new SolidColorBrush(T.CenterLine), 1), Sector(SubIn - 1, SubOut + 1, a0, a1, 0, 0));
+                     dc.Pop();
+                 }
+@@ -569,6 +608,20 @@
+                     DrawSegment(dc, _sub[i], Zone.Sub, r0, r1, a0, a1, _subStep, h, st, false);
+                 }
+             }
++            else if (AmbShown)
++            {
++                for (int i = 0; i < _amb.Count; i++)
++                {
++                    if (_amb[i] == null) continue;
++                    double h = _hs.Length > i ? _hs[i] : 0;
++                    double st = _phaseTo > 0 ? Ease(Clamp01((sinceOpen - 70 - i * 12) / 170)) : 1;
++                    double a0 = _ambA0 + i * _ambStep, a1 = a0 + _ambStep;
++                    double r0 = SubIn, r1 = SubIn + (SubOut - SubIn) * (0.55 + 0.45 * st) + 6 * h;
++                    dc.PushOpacity(0.35 + 0.65 * st);
++                    DrawSegment(dc, _amb[i], Zone.Sub, r0, r1, a0, a1, _ambStep, h, st, false);
++                    dc.Pop();
++                }
++            }
+             else if (SubOpen)
+             {
+                 // empty folder: a hairline arc hints that it is open
+--- a/nativo/src/SceneRenderer.cs
++++ b/nativo/src/SceneRenderer.cs
+@@ -83,6 +83,22 @@
+             // pointer beyond the ring: nothing may be highlighted (a click there must not run anything)
+             Scene(dir, "11-outside", cfg, comp, "Composición", v => v.SetPointer(150, -170, 40));
+
++            // ambient outer ring: second context (keyframes under a property) + gap + favourites
++            var keys = ctx("keys");
++            var prop = ctx("prop.position").Count > 0 ? ctx("prop.position") : ctx("prop");
++            var favs = ctx(Controller.FavoritesKey).Count > 0 ? ctx(Controller.FavoritesKey) : comp.Where(e => !e.IsFolder).Take(3).ToList();
++            var outer = keys.Concat(new MenuEntry[] { null }).Concat(favs).ToList();
++            Scene(dir, "14-outer", cfg, prop, "Position", v => { v.SetMenu(prop, "Position", "Posición · Keyframes", false, null, false, cfg.Dock, outer); v.SetPointer(0, -110, 40); });
++            Scene(dir, "14b-outer-hover", cfg, prop, "Position", v => { v.SetMenu(prop, "Position", "Posición · Keyframes", false, null, false, cfg.Dock, outer); v.SetPointer(60, -190, 40); });
++            // pointer on the gap between the two groups: nothing is highlighted
++            Scene(dir, "14c-outer-gap", cfg, prop, "Position", v => { v.SetMenu(prop, "Position", "Posición · Keyframes", false, null, false, cfg.Dock, outer); double a = v.AmbientAngle(keys.Count); v.SetPointer(Math.Cos(a) * 200, Math.Sin(a) * 200, 40); });
++            var many = keys.Concat(new MenuEntry[] { null }).Concat(layer).Concat(comp).ToList();
++            Scene(dir, "14d-outer-many-dock", cfg, layer, "Capa", v => { v.SetMenu(layer, "Capa", "Capa · Comp", false, null, false, cfg.Dock, many); v.SetPointer(0, 200, 40); });
++            Scene(dir, "14e-outer-folder-open", cfg, layer, "Capa", v => { v.SetMenu(layer, "Capa", "Capa", false, null, false, cfg.Dock, outer); v.OpenSub(Folder(layer, 0)); v.SetPointer(150, -80, 40); });
++            Scene(dir, "14f-outer-folder-closed", cfg, layer, "Capa", v => { v.SetMenu(layer, "Capa", "Capa", false, null, false, cfg.Dock, outer); v.OpenSub(Folder(layer, 0)); v.CloseSub(); v.SetPointer(0, -110, 40); });
++            foreach (var id in new[] { "glass", "ae" })
++                Scene(dir, "14-outer-theme-" + id, cfg, prop, "Position", v => { v.SetMenu(prop, "Position", "Posición · Keyframes", false, null, false, cfg.Dock, outer); v.SetPointer(60, -190, 40); }, Theme.Get(id), true);
++
+             // every theme over an AE-like viewer with footage, so translucency reads correctly
+             foreach (var id in new[] { "minimal", "glass", "gradient", "ae" })
+             {
+--- a/nativo/src/Program.cs
++++ b/nativo/src/Program.cs
+@@ -9,7 +9,7 @@
+ {
+     static class Program
+     {
+-        public const string Version = "0.3.7";
++        public const string Version = "0.3.8";
+
+         [STAThread]
+         static int Main(string[] args)
+--- a/nativo/src/OrbitIt.csproj
++++ b/nativo/src/OrbitIt.csproj
+@@ -11,7 +11,7 @@
+     <RootNamespace>OrbitIt</RootNamespace>
+     <ApplicationManifest>app.manifest</ApplicationManifest>
+     <ApplicationIcon>orbitit.ico</ApplicationIcon>
+-    <Version>0.3.7</Version>
++    <Version>0.3.8</Version>
+     <Product>OrbitIt</Product>
+     <Description>Radial menu for After Effects</Description>
+     <Copyright>Free software</Copyright>

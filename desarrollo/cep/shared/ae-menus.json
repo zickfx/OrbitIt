@@ -1,0 +1,261 @@
+{
+  "_doc": [
+    "After Effects menu bar as OrbitIt shows it in Añadir › Menús de AE (order follows AE 2025, Windows).",
+    "\"GGGG/Key_id\"            command from AE's dictionary ($$$/AE/MenuID/GGGG/Key_id): localized name and id come from AE itself.",
+    "{\"sub\": ref, items}       submenu named after that dictionary entry ({\"title\": \"@GGGG\"} uses a dictionary group title).",
+    "\"itemIcon\" on a submenu gives its plain entries one shared icon (blending modes, preferences...).",
+    "{\"section\": {es, en}}     a run of entries, like the parts AE separates with lines. The browser shows it as a heading;",
+    "                          added to the ring, a menu bigger than one ring becomes one folder per section.",
+    "{\"es\", \"en\", \"id\"}        command outside the dictionary (panels, keyframe assistants): found by its menu name, id as fallback.",
+    "{\"effects\": true}         the installed effects, one submenu per category.",
+    "Entries this AE version doesn't have are skipped, and so are submenus and sections left empty."
+  ],
+  "menus": [
+    { "title": "@0002", "icon": "file", "items": [
+      { "section": { "es": "Proyecto", "en": "Project" }, "icon": "folder-open", "items": [
+        { "sub": "0002/New_2264", "items": ["0247/NewProject_2", "0247/NewFolder_2139", "0247/AdobePhotoshopFile_3147"] },
+        "0002/OpenProject_3",
+        "0002/Browse_3689",
+        "0002/Close_4",
+        "0002/CloseProject_3154"
+      ] },
+      { "section": { "es": "Guardar", "en": "Save" }, "icon": "save", "items": [
+        "0002/Save_5",
+        { "sub": "0002/SaveAs_3840", "items": ["0002/SaveAs_6", "0002/SaveaCopy_2166", "0002/SaveAsXML_3785"] },
+        "0002/IncrementandSave_3088",
+        "0002/Revert_7"
+      ] },
+      { "section": { "es": "Importar y exportar", "en": "Import and export" }, "icon": "import", "items": [
+        { "sub": "0002/Import_2105", "items": ["0149/File_2003", "0149/MultipleFiles_2236", "0149/ImportCCLibraries_4022"] },
+        { "sub": "0002/Export_2494", "items": ["0178/AddToAMERenderQueue_10205", "0178/AddtoRenderQueue_3984"] },
+        "0002/AddFontsFromAdobe_4017",
+        { "sub": "0002/AdobeDynamicLink_2552", "items": ["0196/NewPremiereProSequence_2553", "0196/ImportPremiereProSequence_2554"] },
+        "0002/Find_2607",
+        "0002/AddFootagetoComp_2005"
+      ] },
+      { "section": { "es": "Organizar", "en": "Organize" }, "icon": "boxes", "items": [
+        { "title": "@0348", "items": ["0348/CollectFiles_2482", "0002/ConsolidateAllFootage_2107", "0002/RemoveUnusedFootage_2109", "0002/ReduceProject_2735"] },
+        "0002/WatchFolder_2457",
+        "0002/ProjectSettings_2611"
+      ] },
+      { "section": { "es": "Material de archivo", "en": "Footage" }, "icon": "file-video", "items": [
+        { "sub": "0002/CreateProxy_2777", "items": ["0165/Still_2778", "0165/Movie_2779"] },
+        { "sub": "0002/SetProxy_2106", "items": ["0150/File_2118", "0150/None_2119"] },
+        { "sub": "0002/InterpretFootage_2102", "items": ["0159/Main_2077", "0159/Proxy_2103", "0159/RememberInterpretation_2254", "0159/ApplyInterpretation_2255"] },
+        { "sub": "0002/ReplaceFootage_2237", "items": ["0170/File_2078", "0170/WithLayeredComp_3070"] },
+        "0002/ReloadFootage_2257",
+        "0002/LicenseFootage_10420",
+        "0002/RevealinBridge_3690"
+      ] }
+    ] },
+
+    { "title": "@0003", "icon": "pencil", "items": [
+      { "section": { "es": "Historial", "en": "History" }, "icon": "history", "items": ["0003/Undo_16", "0003/Redo_2035"] },
+      { "section": { "es": "Portapapeles", "en": "Clipboard" }, "icon": "clipboard", "items": [
+        "0003/Cut_18", "0003/Copy_19", "0003/Copy_10310", "0003/Copy_10313", "0003/CopyExpressionOnly_53",
+        "0003/Paste_20", "0003/PasteTextFormattingOnly_56", "0003/PasteTextNoFormatting_55", "0003/PasteReverseKeyframes_54", "0003/Clear_21"
+      ] },
+      { "section": { "es": "Capas y tiempo", "en": "Layers and time" }, "icon": "layers", "items": [
+        "0003/Duplicate_2080", "0003/SplitLayer_2158", "0003/LiftWorkArea_2613", "0003/ExtractWorkArea_2614"
+      ] },
+      { "section": { "es": "Selección", "en": "Selection" }, "icon": "mouse-pointer-2", "items": [
+        "0003/SelectAll_23", "0003/DeselectAll_2004",
+        { "sub": "0003/Label_2358", "items": ["0254/None_2350", "0254/SelectLabelGroup_2436"] }
+      ] },
+      { "section": { "es": "Sistema", "en": "System" }, "icon": "settings-2", "items": [
+        { "sub": "0003/Purge_2370", "itemIcon": "eraser", "items": ["0174/All_2373", "0174/Undo_2371", "0174/ImageCaches_2372", "0174/Snapshot_2481", "0174/AllMemoryDiskCache_10200", "0174/AllDiskCache_10700", "0174/All3DCache_10701", "0174/AllCache_10702"] },
+        "0003/EditOriginal_2142",
+        "0003/EditinAdobeAudition_3697",
+        { "sub": "0003/Templates_2265", "items": ["0248/RenderSettings_2149", "0248/OutputModule_2150"] },
+        "0003/KSV_10426",
+        { "sub": "0003/Preferences_2079", "itemIcon": "settings-2", "items": [
+          { "section": { "es": "General", "en": "General" }, "items": [
+            "0160/General_2359", "0160/Previews_2705", "0160/Display_2361", "0160/Import_2362", "0160/Output_2363", "0160/GridsGuides_2364", "0160/Labels_2365"
+          ] },
+          { "section": { "es": "Rendimiento y audio", "en": "Performance and audio" }, "items": [
+            "0160/DiskCaching_2439", "0160/VideoPreview_2704", "0160/MemoryMultiprocessing_3124", "0160/AutoSave_3122", "0160/AudioHardware_3125", "0160/AudioOutputMapping_3126"
+          ] },
+          { "section": { "es": "Interfaz y proyecto", "en": "Interface and project" }, "items": [
+            "0160/UserInterfaceColors_3071", "0160/NewProject_3129", "0160/Type_3130", "0160/ScriptsExpressions_3131", "0160/Camera3D_3132", "0160/Notifications_3133", "0160/StartupAndRepair_3134"
+          ] }
+        ] }
+      ] }
+    ] },
+
+    { "title": "@0005", "icon": "film", "items": [
+      { "section": { "es": "Composición", "en": "Composition" }, "icon": "film", "items": [
+        "0005/NewComposition_2000", "0005/CompositionSettings_2007", "0005/SetPosterTime_2012", "0005/TrimComptoWorkArea_2360", "0005/CropComptoRegionofInterest_2997"
+      ] },
+      { "section": { "es": "Procesar", "en": "Render" }, "icon": "clapperboard", "items": [
+        "0005/AddToAMERenderQueue_3800", "0005/AddtoRenderQueue_2161", "0005/AddOutputModule_2154",
+        { "sub": "0005/Preview_2131", "items": ["0163/PlayPreview_10314", "0163/PlayPreview_10550", "0163/Audio_2434"] },
+        { "sub": "0005/SaveFrameAs_2233", "items": ["0234/File_2104"] },
+        "0005/Prerender_2780", "0005/SavePreview_2125"
+      ] },
+      { "section": { "es": "Diagrama de flujo", "en": "Flowchart" }, "icon": "git-branch", "items": ["0005/CompFlowchartView_2258", "0005/OpenMiniFlowPopup_3792"] }
+    ] },
+
+    { "title": "@0006", "icon": "layers", "items": [
+      { "section": { "es": "Crear", "en": "Create" }, "icon": "plus", "items": [
+        { "sub": "0006/New_2606", "items": [
+          "0181/Text_2836", "0181/Solid_2038", "0181/Light_2563", "0181/Camera_2564", "0181/NullObject_2767",
+          "0181/ShapeLayer_3736", "0181/AdjustmentLayer_2279", "0181/CAFillLayer_4049", "0181/AdobePhotoshopFile_3148", "0181/Cinema4DFile_4008"
+        ] },
+        { "sub": "0239/Create_4044", "items": ["0239/ConvertToEditable_3799", "0239/CreateFootageOutlines_3973", "0239/CreateDataFootageLayerKeyframes_4036"] },
+        { "sub": "0006/Camera", "items": ["335/CreateCameraFrom3DView_2649", "335/Reset3DView_2647"] },
+        "0006/Precompose_2071",
+        "0006/Autotrace_3044"
+      ] },
+      { "section": { "es": "Abrir", "en": "Open" }, "icon": "folder-open", "items": ["0006/LayerSettings_2021", "0006/OpenLayer_3784", "0006/OpenSourceWindow_2523"] },
+      { "section": { "es": "Máscaras", "en": "Masks" }, "icon": "pen-tool", "items": [
+        { "sub": "0006/Mask_2040", "items": [
+          { "section": { "es": "Editar", "en": "Edit" }, "items": [
+            "0130/NewMask_2367", "0130/MaskShape_2068", "0130/MaskFeather_2069", "0130/MaskOpacity_2453", "0130/MaskExpansion_2736",
+            "0130/ResetMask_2448", "0130/RemoveMask_2368", "0130/RemoveAllMasks_2369"
+          ] },
+          { "section": { "es": "Opciones", "en": "Options" }, "items": [
+            { "sub": "0130/Mode_2440", "itemIcon": "pen-tool", "items": ["0175/None_2441", "0175/Add_2442", "0175/Subtract_2443", "0175/Intersect_2444", "0175/Lighten_2445", "0175/Darken_2446", "0175/Difference_2447"] },
+            "0130/Inverted_2052", "0130/Locked_2454",
+            { "sub": "0130/MotionBlur_2797", "items": ["0219/SameAsLayer_2798", "0219/On_2799", "0219/Off_2800"] },
+            { "sub": "0130/FeatherFalloff_3987", "items": ["0344/Smooth_3988", "0344/Linear_3989"] },
+            "0130/UnlockAllMasks_2456", "0130/LockOtherMasks_2455", "0130/HideLockedMasks_2524"
+          ] }
+        ] },
+        { "sub": "0006/MaskandShapePath_3745", "items": ["0168/RotoBezier_3053", "0168/Closed_2374", "0168/SetFirstVertex_2768", "0168/FreeTransformPoints_2051"] }
+      ] },
+      { "section": { "es": "Propiedades", "en": "Properties" }, "icon": "sliders-horizontal", "items": [
+        { "sub": "0006/Quality_2041", "itemIcon": "sparkle", "items": ["0131/Best_2045", "0131/Draft_2044", "0131/Wireframe_2042", "0131/Bilinear_10207", "0131/Bicubic_10208"] },
+        { "sub": "0006/Switches_2053", "itemIcon": "sliders-horizontal", "items": [
+          { "section": { "es": "Capa", "en": "Layer" }, "items": [
+            "0135/Shy_2113", "0135/Lock_2114", "0135/UnlockAllLayers_2244", "0135/MotionBlur_2116", "0135/Effect_2062", "0135/Collapse_2160", "0135/AdjustmentLayer_2263"
+          ] },
+          { "section": { "es": "Vídeo, audio y expresiones", "en": "Video, audio and expressions" }, "items": [
+            "0135/Video_2059", "0135/Audio_2056", "0135/Solo_2566", "0135/HideOtherVideo_2054", "0135/ShowAllVideo_2055", "0135/EnableExpressions_10450", "0135/DisableExpressions_10451"
+          ] }
+        ] },
+        { "sub": "0006/Transform_2020", "items": [
+          { "section": { "es": "Valores", "en": "Values" }, "items": [
+            "0136/Reset_2605", "0136/Position_2065", "0136/Scale_2066", "0136/Orientation_2623", "0136/Rotation_2792", "0136/Opacity_2070", "0136/AutoOrient_2165"
+          ] },
+          { "section": { "es": "Encajar", "en": "Fit" }, "items": [
+            "0136/FlipHorizontal_3766", "0136/FlipVertical_3767", "0136/CenterAnchor_10312", "0136/CenterInView_3819",
+            "0136/FittoComp_2156", "0136/FittoCompWidth_2732", "0136/FittoCompHeight_2733"
+          ] }
+        ] },
+        { "sub": "0006/Time_3155", "itemIcon": "timer", "items": ["0030/EnableTimeRemapping_2153", "0030/TimeReverseLayer_2135", "0030/TimeStretch_2024", "0030/FreezeFrame_3695", "0030/FreezeOnLastFrame_4027"] },
+        { "sub": "0006/FrameBlending_2289", "itemIcon": "film", "items": ["0162/Off_2290", "0162/FrameMix_2291", "0162/PixelMotion_2292"] },
+        "0006/3DLayer_2541",
+        "0006/GuideLayer_3081",
+        "0006/EnvironLayer_3972",
+        "0006/AddMarker_2157",
+        "0006/PreserveTransparency_2190",
+        { "sub": "0006/Arrange_3798", "items": ["0006/BringtoFront_2016", "0006/BringForward_2018", "0006/SendBackward_2019", "0006/SendtoBack_2017"] }
+      ] },
+      { "section": { "es": "Fusión y mates", "en": "Blending and mattes" }, "icon": "blend", "items": [
+        { "sub": "0006/BlendingMode_2162", "itemIcon": "blend", "items": [
+          { "section": { "es": "Normal", "en": "Normal" }, "items": ["0249/Normal_2167", "0249/Dissolve_2168", "0249/DancingDissolve_2169"] },
+          { "section": { "es": "Oscurecer", "en": "Darken" }, "items": ["0249/Darken_2178", "0249/Multiply_2171", "0249/ColorBurn_2201", "0249/ClassicColorBurn_2177", "0249/LinearBurn_2203", "0249/DarkerColor_2209"] },
+          { "section": { "es": "Aclarar", "en": "Lighten" }, "items": ["0249/Add_2170", "0249/Lighten_2179", "0249/Screen_2172", "0249/ColorDodge_2200", "0249/ClassicColorDodge_2176", "0249/LinearDodge_2202", "0249/LighterColor_2208"] },
+          { "section": { "es": "Contraste", "en": "Contrast" }, "items": ["0249/Overlay_2173", "0249/SoftLight_2174", "0249/HardLight_2175", "0249/LinearLight_2204", "0249/VividLight_2205", "0249/PinLight_2206", "0249/HardMix_2207"] },
+          { "section": { "es": "Diferencia", "en": "Difference" }, "items": ["0249/Difference_2199", "0249/ClassicDifference_2180", "0249/Exclusion_2181", "0249/Subtract_2210", "0249/Divide_2211"] },
+          { "section": { "es": "Color", "en": "Color" }, "items": ["0249/Hue_2182", "0249/Saturation_2183", "0249/Color_2184", "0249/Luminosity_2185"] },
+          { "section": { "es": "Mate", "en": "Matte" }, "items": ["0249/StencilAlpha_2186", "0249/StencilLuma_2187", "0249/SilhouetteAlpha_2188", "0249/SilhouetteLuma_2189", "0249/AlphaAdd_2198", "0249/LuminescentPremul_2197"] }
+        ] },
+        "0006/NextBlendingMode_2781",
+        "0006/PreviousBlendingMode_2782",
+        { "sub": "0006/TrackMatte_2269", "itemIcon": "contrast", "items": [
+          "0250/NoTrackMatte_2191", "0250/TrackMatteAbove_4233", "0250/TrackMatteBelow_4234",
+          "0250/SetTypeAlphaMatte_4229", "0250/SetTypeAlphaInvertedMatte_4230", "0250/SetTypeLumaMatte_4231", "0250/SetTypeLumaInvertedMatte_4232"
+        ] }
+      ] }
+    ] },
+
+    { "title": "@0007", "icon": "sparkles", "items": [
+      { "section": { "es": "Efecto", "en": "Effect" }, "icon": "sparkles", "items": [
+        "0007/EffectControls_2163", "0007/LastEffect_2452", "0007/RemoveAll_2072", "0007/EffectManager_4227"
+      ] },
+      { "section": { "es": "Categorías", "en": "Categories" }, "icon": "folder", "items": [{ "effects": true }] }
+    ] },
+
+    { "title": "@0013", "icon": "spline", "items": [
+      { "section": { "es": "Ajustes preestablecidos", "en": "Presets" }, "icon": "wand-sparkles", "items": [
+        "0013/SaveAnimationPreset_3075", "0013/ApplyAnimationPreset_2450", "0013/BrowsePresets_3691"
+      ] },
+      { "section": { "es": "Fotogramas clave", "en": "Keyframes" }, "icon": "spline", "items": [
+        { "sub": "0013/KeyframeAssistant_2159", "items": [
+          { "es": "Convertir audio en fotogramas clave", "en": "Convert Audio to Keyframes", "id": 4218, "icon": "audio-lines" },
+          { "es": "Convertir expresión en fotogramas clave", "en": "Convert Expression to Keyframes", "id": 2639, "icon": "braces" },
+          { "es": "Desacelerac./Acelerac. suave", "en": "Easy Ease", "id": 2509, "icon": "spline" },
+          { "es": "Desaceleración suave", "en": "Easy Ease In", "id": 2510, "icon": "spline" },
+          { "es": "Aceleración suave", "en": "Easy Ease Out", "id": 2511, "icon": "spline" },
+          { "es": "Escala exponencial", "en": "Exponential Scale", "id": 4215, "icon": "trending-up" },
+          { "es": "Importación de cámara RPF", "en": "RPF Camera Import", "id": 4216, "icon": "video" },
+          { "es": "Capas de secuencia...", "en": "Sequence Layers...", "id": 4217, "icon": "list-ordered" },
+          { "es": "Fotograma clave con tiempo inverso", "en": "Time-Reverse Keyframes", "id": 3693, "icon": "flip-horizontal-2" }
+        ] },
+        "0013/KeyframeInterpolation_2227", "0013/KeyframeVelocity_2228", "0013/ToggleHoldKeyframe_2226", "0013/SetKeyframe_2701", "0013/EnableAutoStopwatch_4015"
+      ] },
+      { "section": { "es": "Texto y expresiones", "en": "Text and expressions" }, "icon": "type", "items": [
+        "0013/AnimateText_3016", "0013/AddTextSelector_3017", "0013/RemoveAllTextAnimators_3058", "0013/AddExpression_2702", "0013/SeparateDimensions_3764"
+      ] },
+      { "section": { "es": "Seguimiento", "en": "Tracking" }, "icon": "target", "items": [
+        "0013/TrackthisProperty_2643", "0013/TrackMotion_2568", "0013/TrackMask_10311", "0013/Track3DCameraMotion_3983", "0013/WarpStabilizer_3986"
+      ] },
+      { "section": { "es": "Mostrar", "en": "Reveal" }, "icon": "eye", "items": [
+        "0013/RevealPropertiesWithKeyframes_2387", "0013/RevealPropertiesWithAnimation_4011", "0013/RevealAllModifiedProperties_2771"
+      ] }
+    ] },
+
+    { "title": "@0009", "icon": "eye", "items": [
+      { "section": { "es": "Visor", "en": "Viewer" }, "icon": "monitor", "items": [
+        "0009/NewViewer_3700", "0009/ZoomIn_2092", "0009/ZoomOut_2093",
+        { "sub": "0009/Resolution_2037", "itemIcon": "monitor", "items": ["0132/Full_2048", "0132/Half_2047", "0132/Third_2081", "0132/Quarter_2046", "0132/Custom_2049"] },
+        "0009/UseDisplayColorManagement_3704", "0009/ShowLayerControls_2435", "0009/ViewOptions_2776", "0009/GotoTime_2076"
+      ] },
+      { "section": { "es": "Vistas 3D", "en": "3D views" }, "icon": "box", "items": [
+        "0009/Reset3DView_2642", "0009/CreateCameraFrom3DView_2645",
+        { "sub": "0009/SwitchViewLayout_2650", "itemIcon": "layout-grid", "items": ["0357/1Up_2691", "0357/2Up_2692", "0357/3Up_2693", "0357/ShareViewOptions_2699"] },
+        { "sub": "0009/Switch3DView_2625", "itemIcon": "video", "items": [
+          "0184/ActiveCamera_2710", "0184/Front_2711", "0184/Left_2712", "0184/Top_2713", "0184/Back_2714", "0184/Right_2715", "0184/Bottom_2716",
+          "0184/CustomView1_2717", "0184/CustomView2_2718", "0184/CustomView3_2719"
+        ] },
+        "0009/SwitchtoLast3DView_2703", "0009/LookatSelectedLayers_2834", "0009/LookatAllLayers_2835"
+      ] },
+      { "section": { "es": "Reglas, guías y cuadrícula", "en": "Rulers, guides and grid" }, "icon": "grid-3x3", "items": [
+        "0009/ShowRulers_2280", "0009/ShowGuides_2274", "0009/SnaptoGuides_2286", "0009/LockGuides_2275", "0009/ClearGuides_2276",
+        "0009/ImportGuides_4158", "0009/ExportGuides_4159", "0009/ShowGrid_2277", "0009/SnaptoGrid_2278"
+      ] }
+    ] },
+
+    { "title": "@0008", "icon": "app-window", "items": [
+      { "section": { "es": "Espacio de trabajo", "en": "Workspace" }, "icon": "app-window", "items": [
+        { "sub": "0008/Workspace_2738", "items": ["0152/SaveWorkspace_2739", "0152/ResetWorkspace_3566", "0152/NewWorkspace_3565", "0152/EditWorkspace_4023"] },
+        "0008/FindExtensions_4018"
+      ] },
+      { "section": { "es": "Paneles principales", "en": "Main panels" }, "icon": "panel-left", "items": [
+        { "es": "Proyecto", "en": "Project", "icon": "folder" },
+        { "es": "Cola de procesamiento", "en": "Render Queue", "icon": "clapperboard" },
+        { "es": "Controles de efectos", "en": "Effect Controls", "id": 2163, "icon": "sliders-horizontal" },
+        { "es": "Efectos y ajustes preestablecidos", "en": "Effects & Presets", "id": 3718, "icon": "sparkles" },
+        { "es": "Herramientas", "en": "Tools", "id": 2010, "icon": "mouse-pointer-2" },
+        { "es": "Información", "en": "Info", "id": 2028, "icon": "hash" },
+        { "es": "Propiedades", "en": "Properties", "id": 5004, "icon": "settings-2" },
+        { "es": "Alinear", "en": "Align", "id": 5175, "icon": "align-center-horizontal" },
+        { "es": "Audio", "en": "Audio", "id": 7000, "icon": "audio-lines" },
+        { "es": "Bibliotecas", "en": "Libraries", "id": 5119, "icon": "images" },
+        { "es": "Gráficos esenciales", "en": "Essential Graphics", "id": 5176, "icon": "component" }
+      ] },
+      { "section": { "es": "Más paneles", "en": "More panels" }, "icon": "panel-bottom", "items": [
+        { "es": "Carácter", "en": "Character", "id": 3011, "icon": "type" },
+        { "es": "Párrafo", "en": "Paragraph", "id": 3012, "icon": "text" },
+        { "es": "Pinceles", "en": "Brushes", "id": 3014, "icon": "brush" },
+        { "es": "Ondulador", "en": "Wiggler", "id": 5187, "icon": "waves" },
+        { "es": "Rastreador", "en": "Tracker", "id": 5005, "icon": "target" },
+        { "es": "Interpolación de máscara", "en": "Mask Interpolation", "id": 5184, "icon": "pen-tool" },
+        { "es": "Relleno según el contenido", "en": "Content-Aware Fill", "id": 5177, "icon": "paint-bucket" },
+        { "es": "Ámbitos de Lumetri", "en": "Lumetri Scopes", "id": 10424, "icon": "activity" },
+        { "es": "Metadatos", "en": "Metadata", "id": 3788, "icon": "tag" }
+      ] }
+    ] }
+  ]
+}

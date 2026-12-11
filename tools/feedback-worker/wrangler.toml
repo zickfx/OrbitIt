@@ -1,0 +1,12 @@
+name = "orbitit-feedback"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "STATS"
+database_name = "orbitit-stats"
+database_id = "6a1c9100-a72e-4e3d-8111-853d5a1ab53c"
+
+[triggers]
+crons = ["0 15 * * 1"]   # Mondays 15:00 UTC: weekly summary to Discord

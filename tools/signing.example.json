@@ -1,0 +1,13 @@
+{
+  "comment": "Copia este archivo como tools/signing.json (no va en git) con las rutas de tu equipo. La contraseña del certificado vive en el Administrador de credenciales de Windows.",
+  "certificate": "C:/ruta/a/tu-certificado.p12",
+  "certificateSha256": "",
+  "zxpSignCmd": "C:/ruta/a/ZXPSignCmd.exe",
+  "zxpSignCmdSha256": "",
+  "credentialTarget": "ZickFX/AdobeCEP/Signing/<huella>",
+  "fingerprint": "",
+  "signScript": "C:/ruta/a/invoke-zxp-sign.ps1",
+  "timestampUrl": "",
+  "patchKey": "C:/ruta/a/orbitit-patch-key.pem",
+  "patchKeyComment": "Clave Ed25519 de los arreglos en caliente (tools/make-patch.js). La pública está en desarrollo/cep/js/boot.js. No va en el repositorio: si se pierde, hay que publicar una versión con una clave nueva."
+}

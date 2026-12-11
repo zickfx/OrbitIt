@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Descargar OrbitIt / Download OrbitIt
+    url: https://github.com/zickfx/orbitit-updates/releases/latest
+    about: Última versión. / Latest version.
+  - name: ZickFX
+    url: https://zickfx.com
+    about: Web y soporte. / Website and support.
