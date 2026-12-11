@@ -88,6 +88,8 @@ namespace OrbitItSetup
             string staging = dest + ".installing";
             DeleteTree(staging);
 
+            foreach (var left in Directory.GetDirectories(parent, Path.GetFileName(dest) + ".old-*")) DeleteTree(left);
+
             // 1. unpack next to the destination (same volume, so the swap is a rename)
             using (var z = new ZipArchive(Payload(), ZipArchiveMode.Read))
             {
@@ -107,7 +109,8 @@ namespace OrbitItSetup
                 throw new InvalidDataException("incomplete package");
 
             // 2. the running OrbitIt from that folder (the tray app) lets go of its files
-            StopOrbit(dest);
+            // the tray app runs from the real location only (a test install with --dest leaves it alone)
+            if (string.Equals(dest, Path.GetFullPath(DefaultDest), StringComparison.OrdinalIgnoreCase)) StopOrbit();
             progress(0.8);
 
             // 3. swap: rename the old folder away; if Windows won't (a file is open), copy over it
@@ -165,29 +168,42 @@ namespace OrbitItSetup
                 if (!keep.Contains(Path.GetFullPath(f))) { try { File.Delete(f); } catch { } }
         }
 
-        static void StopOrbit(string dest)
+        /// Asks the running OrbitIt (the tray app) to close, the same way the in-panel updater does: a "quit"
+        /// over its local connection, with this user's token from %APPDATA%\OrbitIt\bridge.json. Nothing is
+        /// forced: if it doesn't close, its files are swapped in place (CopyOver renames a locked exe aside)
+        /// and After Effects starts the new one next time.
+        static void StopOrbit()
         {
-            string dir = Path.Combine(dest, "bin") + Path.DirectorySeparatorChar;
-            foreach (var p in Process.GetProcessesByName("OrbitIt"))
+            try
             {
-                try
+                string info = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OrbitIt", "bridge.json");
+                if (!File.Exists(info)) return;
+                string json = File.ReadAllText(info);
+                var port = Regex.Match(json, "\"port\"\\s*:\\s*(\\d+)");
+                var token = Regex.Match(json, "\"token\"\\s*:\\s*\"([^\"]*)\"");
+                if (!port.Success) return;
+                using (var c = new System.Net.Sockets.TcpClient())
                 {
-                    string file = p.MainModule?.FileName ?? "";
-                    if (!file.StartsWith(dir, StringComparison.OrdinalIgnoreCase)) continue;
-                    p.Kill();
-                    p.WaitForExit(3000);
+                    var conn = c.BeginConnect("127.0.0.1", int.Parse(port.Groups[1].Value), null, null);
+                    if (!conn.AsyncWaitHandle.WaitOne(800) || !c.Connected) return;
+                    c.EndConnect(conn);
+                    var w = new StreamWriter(c.GetStream()) { NewLine = "\n", AutoFlush = true };
+                    w.WriteLine("{\"t\":\"hello\",\"token\":\"" + (token.Success ? token.Groups[1].Value : "") + "\",\"pid\":" + Process.GetCurrentProcess().Id + "}");
+                    w.WriteLine("{\"t\":\"quit\",\"why\":\"install\"}");
+                    Thread.Sleep(200);
                 }
-                catch { }
-                finally { p.Dispose(); }
+                for (int i = 0; i < 15 && Process.GetProcessesByName("OrbitIt").Length > 0; i++) Thread.Sleep(200);
             }
+            catch { }
         }
 
         static void DeleteTree(string dir)
         {
             if (!Directory.Exists(dir)) return;
             try { Directory.Delete(dir, true); return; } catch { }
-            // something in it is still open: move it out of the way, Windows can clean %TEMP% later
-            try { Directory.Move(dir, Path.Combine(Path.GetTempPath(), "OrbitIt-old-" + Guid.NewGuid().ToString("N").Substring(0, 8))); } catch { }
+            // something in it is still open: it stays, named .old-…, without its manifest so After Effects
+            // never loads it as a second OrbitIt; the next install removes it
+            try { File.Delete(Path.Combine(dir, "CSXS", "manifest.xml")); } catch { }
         }
 
         /// Settings › Apps › OrbitIt (the same entry OrbitIt.exe writes on its first run).
