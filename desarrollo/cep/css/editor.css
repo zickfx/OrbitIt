@@ -474,7 +474,7 @@ textarea { height: auto; padding: 6px 8px; resize: vertical; font-family: var(--
 .tour-wait { padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,.05); color: var(--text) !important; }
 .tour-wait.ok { background: rgba(80,200,120,.14); color: #7be0a0 !important; }
 .tour-wait.off { background: rgba(255,170,60,.12); color: #ffc070 !important; }
-.tour-buttons { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.tour-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 6px; }
 .tour-buttons .grow { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .tour-spot, .tour-card, .tour-dots i { transition: none; } }
 .usage-what { margin-top: 3px; opacity: .75; font-size: 10.5px; }

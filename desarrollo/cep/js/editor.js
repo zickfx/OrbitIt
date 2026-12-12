@@ -2001,6 +2001,7 @@
       st.className = "hint upd-status" + (ekError && !ekBusy ? " err" : "");
     }
     paintAlerts();
+    if (tourAt >= 0 && tour[tourAt].editkit) paintTour();
     if (!$("#sheet").hidden && sheet.tab === "editkit") renderSheet();
   }
   /** What the EDITKIT tab of the add sheet shows while EDITKIT isn't installed. */
@@ -2452,14 +2453,17 @@
     { id: "keys", el: '.rail [data-tab="usage"]' },
     { id: "presets", el: '.rail [data-tab="presets"]' },
     { id: "app", el: '.rail [data-tab="app"]' },
+    { id: "editkit", editkit: true },     // only while EDITKIT isn't installed (see startTour)
     { id: "done" },
   ];
+  let tour = TOUR;
   let tourAt = -1, tourOpens = 0, tourOpened = false, tourTimer = 0, tourPage = "";
   const wheelOpens = () => readBook(bookPath()).opens || 0;
   function startTour() {
     if (!$("#tour")) return;
     try { tourPage = localStorage.getItem("orbitit.page") || "menus"; } catch (e) { tourPage = "menus"; }
     if (!$("#sheet").hidden) closeSheet();
+    tour = TOUR.filter((st) => !st.editkit || (!!U && !ekInstalled()));
     tourAt = 0; $("#tour").hidden = false; paintTour();
   }
   function endTour(how) {
@@ -2473,21 +2477,29 @@
   function tourGo(d) {
     const n = tourAt + d;
     if (n < 0) return;
-    if (n >= TOUR.length) return endTour("done");
+    if (n >= tour.length) return endTour("done");
     tourAt = n; paintTour();
   }
   function paintTour() {
-    const st = TOUR[tourAt], key = hotkeyLabel(cfg.hotkey);
+    const st = tour[tourAt], key = hotkeyLabel(cfg.hotkey);
     clearInterval(tourTimer); tourTimer = 0;
     if (st.page || st.el && st.el.indexOf(".rail") === 0) showPage(st.page || "menus");
-    $("#tour-title").textContent = S("tour_" + st.id + "_t");
-    $("#tour-body").textContent = fmtS("tour_" + st.id + "_b", key);
-    $("#tour-dots").innerHTML = TOUR.map((x, i) => `<i class="${i === tourAt ? "on" : i < tourAt ? "past" : ""}"></i>`).join("");
+    $("#tour-title").textContent = S(st.editkit ? (ekDone ? "ekDoneTitle" : "ekOfferTitle") : "tour_" + st.id + "_t");
+    $("#tour-body").textContent = st.editkit ? S(ekDone ? "ekDoneBody" : "ekOfferBody") : fmtS("tour_" + st.id + "_b", key);
+    $("#tour-dots").innerHTML = tour.map((x, i) => `<i class="${i === tourAt ? "on" : i < tourAt ? "past" : ""}"></i>`).join("");
     $("#tour-back").hidden = tourAt === 0;
-    $("#tour-next").textContent = S(tourAt === 0 ? "tourGo" : tourAt === TOUR.length - 1 ? "tourEnd" : "tourNext");
-    $("#tour-skip").hidden = tourAt === TOUR.length - 1;
+    $("#tour-next").textContent = S(tourAt === 0 ? "tourGo" : tourAt === tour.length - 1 ? "tourEnd" : "tourNext");
+    $("#tour-skip").hidden = tourAt === tour.length - 1 || !!st.editkit;
     const wait = $("#tour-wait"), act = $("#tour-act");
     wait.hidden = act.hidden = true;
+    act.disabled = false; act.textContent = S(st.editkit ? "ekOfferGo" : "appStart");
+    if (st.editkit && !ekDone) {
+      // optional: "Next" goes on without it, and an install already running carries on
+      act.hidden = false; act.disabled = ekBusy;
+      const text = ekBusy ? S("ek_" + ekStep) : ekError;
+      wait.hidden = !text; wait.textContent = text || "";
+      wait.className = "tour-wait" + (ekError && !ekBusy ? " off" : "");
+    }
     if (st.wait) {
       tourOpens = wheelOpens(); tourOpened = false;
       const tick = () => {
@@ -2533,7 +2545,7 @@
     $("#tour-next").addEventListener("click", () => tourGo(1));
     $("#tour-back").addEventListener("click", () => tourGo(-1));
     $("#tour-skip").addEventListener("click", () => endTour("skipped"));
-    $("#tour-act").addEventListener("click", () => startApp());
+    $("#tour-act").addEventListener("click", () => { if (tourAt >= 0 && tour[tourAt].editkit) ekInstall(); else startApp(); });
     $("#tour-start").addEventListener("click", startTour);
     // App › Desinstalar: two clicks, then OrbitIt.exe --uninstall (the one that shipped, not a hot-fixed copy)
     let uninstArmed = 0;
@@ -2557,7 +2569,7 @@
       $("#upd-overlay").hidden = false;
       uninstalled = true;
     });
-    window.addEventListener("resize", () => { if (tourAt >= 0) placeTour(TOUR[tourAt]); });
+    window.addEventListener("resize", () => { if (tourAt >= 0) placeTour(tour[tourAt]); });
     document.addEventListener("keydown", (e) => {
       if (tourAt < 0) return;
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); endTour("skipped"); }
