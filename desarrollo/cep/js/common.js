@@ -580,6 +580,24 @@
     return changed;
   }
 
+  // Liquid Glass is the look of new installs since 2026-12-12. The installer carries 0.15.2 with the old
+  // look and this arrives minutes later as a hot fix, so a new user's config already has the old one:
+  // change it once, only for someone who started that day or later and never touched the look.
+  const LOOK_SINCE = "2026-12-12", OLD_LOOK = { scale: 1, accent: "#B9ACFF", labels: true, theme: "minimal" };
+  function freshLook(cfg) {
+    if (cfg.lookSet) return false;
+    const a = cfg.appearance || {};
+    const untouched = Object.keys(a).length === 4 && Object.keys(OLD_LOOK).every((k) => a[k] === OLD_LOOK[k]);
+    if (untouched) {
+      let first = "";
+      try { first = String(readJsonFile(path.join(dataDir, "bitacora.json")).first || ""); } catch (e) { }
+      if (!/^\d{4}-\d\d-\d\d/.test(first)) return false;        // the wheel hasn't run yet: look again next time
+      if (first >= LOOK_SINCE) { try { cfg.appearance = defaultConfig().appearance; } catch (e) { return false; } }
+    }
+    cfg.lookSet = true;
+    return true;
+  }
+
   // --- configuration backups ------------------------------------------------------------------
   // Copies of config.json in %APPDATA%\OrbitIt\backups, taken before anything rewrites it on its own
   // (a migration, an import, a restore, an update) and once a day. The newest BACKUP_KEEP are kept.
@@ -654,7 +672,8 @@
     if (cfg && cfg.presets) {
       dailyBackup();
       if (needsMigration(cfg)) backupConfig("migrate");
-      if (migrate(cfg)) { try { writeConfig(cfg); } catch (e) { } }
+      const look = freshLook(cfg);
+      if (migrate(cfg) || look) { try { writeConfig(cfg); } catch (e) { } }
       lastGood = cfg;
       return cfg;
     }

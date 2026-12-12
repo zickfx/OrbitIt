@@ -677,6 +677,8 @@
     "host.enable-allow-scripts-to-write-files-in-preferenc": "Activa «Permitir que los scripts escriban archivos» en Preferencias › Scripting",
     "host.effect-not-available": "Efecto no disponible: ",
     "host.preset-not-found": "No se encuentra el preset",
+    "host.save-frame": "Guardar fotograma",
+    "host.frame-saved": "Fotograma guardado: ",
     "host.unknown-action": "Acción desconocida: ",
     "host.command-not-available-in-this-version": "Comando no disponible en esta versión",
     "host.script-not-found": "No se encuentra el script",

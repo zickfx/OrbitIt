@@ -30,10 +30,13 @@
     "folders": []
   },
   "appearance": {
-    "scale": 1,
-    "accent": "#B9ACFF",
+    "scale": 1.2,
+    "accent": "#F5C04A",
     "labels": true,
-    "theme": "minimal"
+    "theme": "glass",
+    "themeSettings": {
+      "glass": { "blur": 10, "saturation": 118, "rim": 150, "corner": 16, "gap": 7.5, "shadow": 17, "brightness": 160, "tint": 34, "frost": 0, "sheen": 8 }
+    }
   },
   "bridge": {
     "port": 47321

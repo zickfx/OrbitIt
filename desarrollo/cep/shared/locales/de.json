@@ -1077,6 +1077,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "Wiggle konnte dieser Eigenschaft nicht hinzugefügt werden",
     "host.wiggle-with-controls-in-effects": "Wiggle mit Reglern unter Effekte",
     "host.the-expression-has-an-error-fix-it-before-baking": "Die Expression hat einen Fehler: vor dem Umwandeln beheben",
+    "host.save-frame": "Frame speichern",
+    "host.frame-saved": "Frame gespeichert: ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "Die Ebene ist zu lang für die Umwandlung Frame für Frame",
     "host.select-a-property-with-an-active-expression": "Wählen Sie eine Eigenschaft mit aktiver Expression",
     "host.propert-ies-baked-to-keyframes": " Eigenschaft(en) in Keyframes umgewandelt",

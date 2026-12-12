@@ -1072,6 +1072,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "Impossibile aggiungere il wiggle a questa proprietà",
     "host.wiggle-with-controls-in-effects": "Wiggle con i cursori in Effetti",
     "host.the-expression-has-an-error-fix-it-before-baking": "L’espressione ha un errore: correggila prima di convertirla",
+    "host.save-frame": "Salva fotogramma",
+    "host.frame-saved": "Fotogramma salvato: ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "Il livello è troppo lungo per convertirlo fotogramma per fotogramma",
     "host.select-a-property-with-an-active-expression": "Seleziona una proprietà con un’espressione attiva",
     "host.propert-ies-baked-to-keyframes": " proprietà convertite in fotogrammi chiave",

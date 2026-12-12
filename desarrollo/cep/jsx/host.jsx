@@ -1622,6 +1622,31 @@ var OrbitIt = (function () {
         }
     }
 
+    /** Composition > Save Frame As > File (command 2104). Run from a script, AE only leaves a Photoshop
+        still waiting in the Render Queue and saves nothing: ask where and write the PNG, at full size. */
+    var SAVE_FRAME = 2104;
+    function saveFrame() {
+        var c = comp();
+        if (typeof c.saveFrameToPng !== "function") { app.executeCommand(SAVE_FRAME); return ""; }
+        var dir = app.project.file ? app.project.file.parent : Folder.desktop;
+        var name = c.name.replace(/[\\\/:*?"<>|]/g, "_") + "_" + Math.round(c.time * c.frameRate);
+        var f = new File(dir.fsName + "/" + name + ".png").saveDlg(T("Guardar fotograma", "Save frame"), $.os.indexOf("Windows") >= 0 ? "PNG:*.png" : undefined);
+        if (!f) return "";
+        if (!/\.png$/i.test(f.name)) {
+            // typed without the extension: the dialog didn't ask about this name, so never write over a file
+            var base = f.fsName, n = 2;
+            f = new File(base + ".png");
+            while (f.exists) f = new File(base + " (" + (n++) + ").png");
+        }
+        // the PNG takes the viewer's resolution (Half, Quarter…). No try/finally: ExtendScript breaks it.
+        var x = c.resolutionFactor[0], y = c.resolutionFactor[1], err = null;
+        if (x !== 1 || y !== 1) c.resolutionFactor = [1, 1];
+        try { c.saveFrameToPng(c.time, f); } catch (e) { err = e; }
+        if (x !== 1 || y !== 1) c.resolutionFactor = [x, y];
+        if (err) throw err;
+        return T("Fotograma guardado: ", "Frame saved: ") + f.displayName;
+    }
+
     // --- entry points ------------------------------------------------------------------------
     function run(item) {
         var undo = item.type === "action" || item.type === "effect" || item.type === "preset" || item.type === "jsx" ||
@@ -1649,6 +1674,7 @@ var OrbitIt = (function () {
                         if (found) cmd = found;
                     }
                     if (!cmd) fail(T("Comando no disponible en esta versión", "Command not available in this version"));
+                    if (Number(cmd) === SAVE_FRAME) { r = saveFrame(); break; }
                     app.executeCommand(cmd);
                     break;
                 case "align":

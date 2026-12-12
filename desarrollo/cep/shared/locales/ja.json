@@ -1068,6 +1068,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "このプロパティには Wiggle を追加できませんでした",
     "host.wiggle-with-controls-in-effects": "エフェクトにスライダー付きの Wiggle を追加しました",
     "host.the-expression-has-an-error-fix-it-before-baking": "エクスプレッションにエラーがあります。変換前に修正してください",
+    "host.save-frame": "フレームを保存",
+    "host.frame-saved": "フレームを保存しました: ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "レイヤーが長すぎて 1 フレームずつ変換できません",
     "host.select-a-property-with-an-active-expression": "有効なエクスプレッションのあるプロパティを選択してください",
     "host.propert-ies-baked-to-keyframes": " 個のプロパティをキーフレームに変換しました",
