@@ -1072,6 +1072,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "Impossible d’ajouter le wiggle à cette propriété",
     "host.wiggle-with-controls-in-effects": "Wiggle avec ses curseurs dans Effets",
     "host.the-expression-has-an-error-fix-it-before-baking": "L’expression contient une erreur : corrigez-la avant de la convertir",
+    "host.close": "Fermer",
+    "host.open-folder": "Ouvrir le dossier",
     "host.save-frame": "Enregistrer l’image",
     "host.frame-saved": "Image enregistrée : ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "Le calque est trop long pour être converti image par image",

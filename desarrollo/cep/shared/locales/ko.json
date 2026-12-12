@@ -1068,6 +1068,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "이 속성에는 Wiggle을 추가하지 못했습니다",
     "host.wiggle-with-controls-in-effects": "효과에 슬라이더가 있는 Wiggle을 추가했습니다",
     "host.the-expression-has-an-error-fix-it-before-baking": "표현식에 오류가 있습니다: 변환 전에 고치세요",
+    "host.close": "닫기",
+    "host.open-folder": "폴더 열기",
     "host.save-frame": "프레임 저장",
     "host.frame-saved": "프레임 저장됨: ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "레이어가 너무 길어 프레임별로 변환할 수 없습니다",

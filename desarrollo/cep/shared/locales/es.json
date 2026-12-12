@@ -679,6 +679,8 @@
     "host.preset-not-found": "No se encuentra el preset",
     "host.save-frame": "Guardar fotograma",
     "host.frame-saved": "Fotograma guardado: ",
+    "host.close": "Cerrar",
+    "host.open-folder": "Abrir carpeta",
     "host.unknown-action": "Acción desconocida: ",
     "host.command-not-available-in-this-version": "Comando no disponible en esta versión",
     "host.script-not-found": "No se encuentra el script",

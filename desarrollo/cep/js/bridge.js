@@ -444,6 +444,9 @@
     return queue;
   }
 
+  /** EDITKIT's "Save frame": OrbitIt does it itself, so every way to save a frame asks where and offers the folder. */
+  const savesFrame = (it) => !!it && it.type === "editkit" && !!it.entry && it.entry.id === "comp.saveFrame";
+
   function handle(line) {
     let msg;
     try { msg = JSON.parse(line); } catch (e) { return; }
@@ -454,7 +457,7 @@
         catch (e) { data = { chain: ["comp", "default"], error: String(e) }; }
         send({ t: "ctx", id: msg.id, data });
       });
-    } else if (msg.t === "run" && msg.item && msg.item.type === "editkit") {
+    } else if (msg.t === "run" && msg.item && msg.item.type === "editkit" && !savesFrame(msg.item)) {
       // runs in EDITKIT's panel (not ExtendScript): don't hold the queue while it works
       (async () => {
         let res;
@@ -466,7 +469,7 @@
       })();
     } else if (msg.t === "run") {
       enqueue(async () => {
-        const item = Object.assign({}, msg.item);
+        const item = Object.assign({}, savesFrame(msg.item) ? { type: "command", cmd: 2104, label: msg.item.label } : msg.item);
         if (item.type === "command") item.cmd = Orbit.resolveCommand(catalog, item);
         delete item.items;
         // JSON is a valid ExtendScript object literal; escape the two separators ES3 rejects.

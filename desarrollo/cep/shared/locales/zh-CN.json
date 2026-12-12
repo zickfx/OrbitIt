@@ -1068,6 +1068,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "无法为该属性添加 Wiggle",
     "host.wiggle-with-controls-in-effects": "已添加 Wiggle，滑块在效果中",
     "host.the-expression-has-an-error-fix-it-before-baking": "表达式有错误：请先修正再转换",
+    "host.close": "关闭",
+    "host.open-folder": "打开文件夹",
     "host.save-frame": "保存帧",
     "host.frame-saved": "已保存帧：",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "图层太长，无法逐帧转换",

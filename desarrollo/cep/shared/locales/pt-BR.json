@@ -1072,6 +1072,8 @@
     "host.couldn-t-add-the-wiggle-to-that-property": "Não foi possível adicionar o wiggle a essa propriedade",
     "host.wiggle-with-controls-in-effects": "Wiggle com controles em Efeitos",
     "host.the-expression-has-an-error-fix-it-before-baking": "A expressão tem um erro: corrija antes de converter",
+    "host.close": "Fechar",
+    "host.open-folder": "Abrir pasta",
     "host.save-frame": "Salvar quadro",
     "host.frame-saved": "Quadro salvo: ",
     "host.the-layer-is-too-long-to-bake-frame-by-frame": "A camada é longa demais para converter quadro a quadro",

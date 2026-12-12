@@ -28,10 +28,14 @@
   }
 
   /** Calls into host.jsx, (re)loading it first if AE reset its ExtendScript engine —
-      which happens e.g. right after startup, wiping globals loaded via ScriptPath. */
+      which happens e.g. right after startup, wiping globals loaded via ScriptPath. ScriptPath (read by AE,
+      not by us) always loads the extension's own host.jsx, also each time a page opens: with a hot fix
+      active, OrbitIt.src says whether the fixed copy is the one running. */
   function host(call) {
     const file = resolve("jsx/host.jsx").replace(/\\/g, "/");
-    return evalJson(`(typeof OrbitIt === "undefined" && $.evalFile(new File(${JSON.stringify(file)})), ${call})`);
+    const own = path.join(extensionPath(), "jsx", "host.jsx").replace(/\\/g, "/");
+    const f = JSON.stringify(file), src = JSON.stringify(file === own ? "" : file);
+    return evalJson(`((typeof OrbitIt === "undefined" || (OrbitIt.src || "") !== ${src}) && ($.evalFile(new File(${f})), OrbitIt.src = ${src}), ${call})`);
   }
 
   const dataDir = process.platform === "win32"

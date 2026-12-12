@@ -5,10 +5,16 @@
 
 var OrbitIt = (function () {
     var ES = String(app.isoLanguage).indexOf("es") === 0;
+    var G = (typeof $ !== "undefined" && $.global) || {};
     var TR = null;   // English text → text in the panel's language, from shared/locales (setLang)
     function T(es, en) { return TR && TR.hasOwnProperty(en) ? TR[en] : ES ? es : en; }
     /** Language of the messages: the CEP side sends its code and the "host.*" texts translated. */
-    function setLang(code, table) { ES = String(code).indexOf("es") === 0; TR = table || null; return "ok"; }
+    function setLang(code, table) {
+        ES = String(code).indexOf("es") === 0; TR = table || null;
+        G.OrbitItLang = { code: code, table: table };      // AE evaluates this file again when a page opens
+        return "ok";
+    }
+    if (G.OrbitItLang) setLang(G.OrbitItLang.code, G.OrbitItLang.table);
 
     // --- tiny JSON writer --------------------------------------------------------------------
     function str(s) {
@@ -1575,16 +1581,21 @@ var OrbitIt = (function () {
                 if (items[i] instanceof FootageItem && items[i].file) f = items[i].file;
             if (!f) fail(T("Selecciona un metraje con archivo", "Select footage that has a file"));
             if (!f.exists) fail(T("El archivo no existe: ", "File not found: ") + f.fsName);
-            try {
-                if ($.os.indexOf("Windows") >= 0) system.callSystem('explorer.exe /select,"' + f.fsName + '"');
-                else system.callSystem('open -R "' + f.fsName + '"');
-            } catch (e) {
-                // callSystem needs "Allow Scripts to Write Files…": open the folder instead
-                if (!f.parent.execute()) fail(T("Activa «Permitir que los scripts escriban archivos» en Preferencias › Scripting", "Enable \u201cAllow Scripts to Write Files\u201d in Preferences › Scripting"));
-            }
+            reveal(f);
         },
         save: function () { app.project.save(); }
     };
+
+    /** Opens the file's folder with the file selected. */
+    function reveal(f) {
+        try {
+            if ($.os.indexOf("Windows") >= 0) system.callSystem('explorer.exe /select,"' + f.fsName + '"');
+            else system.callSystem('open -R "' + f.fsName + '"');
+        } catch (e) {
+            // callSystem needs "Allow Scripts to Write Files…": open the folder instead
+            if (!f.parent.execute()) fail(T("Activa «Permitir que los scripts escriban archivos» en Preferencias › Scripting", "Enable \u201cAllow Scripts to Write Files\u201d in Preferences › Scripting"));
+        }
+    }
 
     // app.effects rebuilds the whole list on every access: read it once.
     function effectName(matchName) {
@@ -1622,9 +1633,10 @@ var OrbitIt = (function () {
         }
     }
 
-    /** Composition > Save Frame As > File (command 2104). Run from a script, AE only leaves a Photoshop
-        still waiting in the Render Queue and saves nothing: ask where and write the PNG, at full size. */
-    var SAVE_FRAME = 2104;
+    /** Composition > Save Frame As (2233, the submenu: does nothing by itself) > File (2104: run from a
+        script, AE only leaves a Photoshop still waiting in the Render Queue). Ask where, write the PNG at
+        full size and offer to open its folder. */
+    var SAVE_FRAME = 2104, SAVE_FRAME_MENU = 2233;
     function saveFrame() {
         var c = comp();
         if (typeof c.saveFrameToPng !== "function") { app.executeCommand(SAVE_FRAME); return ""; }
@@ -1644,7 +1656,17 @@ var OrbitIt = (function () {
         try { c.saveFrameToPng(c.time, f); } catch (e) { err = e; }
         if (x !== 1 || y !== 1) c.resolutionFactor = [x, y];
         if (err) throw err;
-        return T("Fotograma guardado: ", "Frame saved: ") + f.displayName;
+        var msg = T("Fotograma guardado: ", "Frame saved: ") + decodeURI(f.name);
+        var w = new Window("dialog", "OrbitIt");
+        w.alignChildren = "fill";
+        w.add("statictext", undefined, msg);
+        w.add("statictext", undefined, f.parent.fsName, { truncate: "middle" }).preferredSize.width = 380;
+        var row = w.add("group");
+        row.alignment = "right";
+        row.add("button", undefined, T("Cerrar", "Close"), { name: "cancel" });
+        row.add("button", undefined, T("Abrir carpeta", "Open folder"), { name: "ok" });
+        if (w.show() === 1) { if (f.exists) reveal(f); else f.parent.execute(); }
+        return msg;
     }
 
     // --- entry points ------------------------------------------------------------------------
@@ -1674,7 +1696,7 @@ var OrbitIt = (function () {
                         if (found) cmd = found;
                     }
                     if (!cmd) fail(T("Comando no disponible en esta versión", "Command not available in this version"));
-                    if (Number(cmd) === SAVE_FRAME) { r = saveFrame(); break; }
+                    if (Number(cmd) === SAVE_FRAME || Number(cmd) === SAVE_FRAME_MENU) { r = saveFrame(); break; }
                     app.executeCommand(cmd);
                     break;
                 case "align":

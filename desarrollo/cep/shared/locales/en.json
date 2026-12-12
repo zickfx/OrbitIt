@@ -679,6 +679,8 @@
     "host.preset-not-found": "Preset not found",
     "host.save-frame": "Save frame",
     "host.frame-saved": "Frame saved: ",
+    "host.close": "Close",
+    "host.open-folder": "Open folder",
     "host.unknown-action": "Unknown action: ",
     "host.command-not-available-in-this-version": "Command not available in this version",
     "host.script-not-found": "Script not found",
